@@ -263,21 +263,54 @@ create_sop_core_markdown <- function(output_dir = here::here("output", "tables")
   fs::dir_create(output_dir, recurse = TRUE)
   summary_df <- make_sop_summary_sheet()
   gaps_df <- make_gap_sheet()
+  data <- load_data_for_clinical_tables()
+
+  rectum_main <- make_authoritative_sheet(data$by_organ$rectum) %>% filter(`是否纳入SOP主表` == "Yes")
+  bladder_main <- make_authoritative_sheet(data$by_organ$bladder) %>% filter(`是否纳入SOP主表` == "Yes")
+  vagina_main <- make_authoritative_sheet(data$by_organ$vagina) %>% filter(`是否纳入SOP主表` == "Yes")
+  gi_main <- make_authoritative_sheet(data$by_organ$gi) %>% filter(`是否纳入SOP主表` == "Yes")
+
+  append_rows <- function(lines, df, organ_title) {
+    lines <- c(lines, paste0("### ", organ_title))
+    for (i in seq_len(nrow(df))) {
+      row <- df[i, ]
+      lines <- c(
+        lines,
+        paste0(
+          "- 终点：", row$终点,
+          "；分级：", row$分级,
+          "；统计口径：", row$统计口径,
+          "；剂量/分组：", row$`剂量或分组`,
+          "；作者明示风险：", row$作者明示风险
+        )
+      )
+      lines <- c(lines, paste0("  说明：", row$说明))
+    }
+    lines
+  }
 
   lines <- c(
     "# EMBRACE 宫颈放疗 OAR 晚期毒性科室规范草案",
     "",
     paste0("生成时间: ", Sys.time()),
     "",
-    "## 一、适用范围",
-    "本文件用于宫颈癌放疗中 EMBRACE 相关 OAR 晚期毒性证据整理，供科室 SOP 起草与审核使用。",
+    "## 一、文件目的与适用范围",
+    "本文件用于宫颈癌放疗中 EMBRACE 相关 OAR 晚期毒性证据整理，供科室 SOP 起草、讨论与审核使用。",
+    "本文件现阶段属于工作草案，不替代院内最终批准发布的制度文本。",
     "",
-    "## 二、使用原则",
-    "1. 主表仅采用作者明示值。",
+    "## 二、术语与数据口径",
+    "1. 本文件中 OAR 剂量统一按 EQD2（alpha/beta = 3 Gy）理解。",
+    "2. `author_observed` 指作者正文或表格直接报告的观察值，如 KM、actuarial、粗发生率或 PRO。",
+    "3. `author_model` 指作者论文中直接给出的模型预测点，不包含本项目外推。",
+    "4. `author_scenario` 指作者论文中直接给出的情景预测值，如 GI Table 4。",
+    "",
+    "## 三、证据使用原则",
+    "1. SOP 主表仅采用作者明示值。",
     "2. 观察值、作者模型值、情景预测值与数字化数据不得混写。",
-    "3. 缺失的年度风险不得由项目组自行插值补齐。",
+    "3. 当文献未提供逐年表格时，不得由项目组自行插值补齐。",
+    "4. 数字化结果仅可先进入附录，不得直接覆盖作者原始表述。",
     "",
-    "## 三、主约束摘要"
+    "## 四、主约束摘要"
   )
 
   for (i in seq_len(nrow(summary_df))) {
@@ -285,13 +318,57 @@ create_sop_core_markdown <- function(output_dir = here::here("output", "tables")
     lines <- c(lines, paste0("- ", row$器官, " | ", row$类型, " | ", row$建议或情景, " | ", row$终点, " | ", row$主数字))
   }
 
-  lines <- c(lines, "", "## 四、当前证据缺口")
+  lines <- c(
+    lines,
+    "",
+    "## 五、建议写入科室 SOP 的主条款草案",
+    "1. 直肠",
+    "直肠 D2cm3 达到或超过 75 Gy 时，不建议作为常规计划目标；依据 Mazeron 2016，相关分层中 3 年直肠瘘 G>=2 风险为 12.5%。",
+    "直肠 D2cm3 低于 65 Gy 可作为优选计划方向；作者报告该阈值以下直肠毒性相对更低，并给出 60/65/70/75 Gy 的 3 年模型锚点。",
+    "",
+    "2. 膀胱",
+    "膀胱 D2cm3 可先以 75 Gy 作为参考起点；依据 Spampinato 2021，4 年膀胱炎 G>=2 风险为 8%。",
+    "当膀胱 D2cm3 升至 80 Gy 时，4 年膀胱炎 G>=2 风险升至 13%；超过该范围后需按终点分别审查出血、瘘和 PRO。",
+    "",
+    "3. 阴道",
+    "RV-RP 不高于 65 Gy 可作为 planning aim；依据 Kirchheiner 2016，作者模型在该点对应 2 年阴道狭窄 G>=2 风险 20%，全队列 2 年 actuarial estimate 为 21%。",
+    "",
+    "4. 胃肠道",
+    "胃肠道部分不宜写成单一 hard constraint，应保留为情景预测管理方式。",
+    "对 low intensity 情景，可引用 5 年 pooled G>=3 风险 1.6% 与 pooled G>=2 风险 17.3%。",
+    "对 high intensity 情景，可引用 5 年 pooled G>=3 风险 10.1% 与 pooled G>=2 风险 28.0%。",
+    "",
+    "## 六、各器官主表细项"
+  )
+
+  lines <- append_rows(lines, rectum_main, "直肠")
+  lines <- c(lines, "")
+  lines <- append_rows(lines, bladder_main, "膀胱")
+  lines <- c(lines, "")
+  lines <- append_rows(lines, vagina_main, "阴道")
+  lines <- c(lines, "")
+  lines <- append_rows(lines, gi_main, "胃肠道")
+
+  lines <- c(lines, "", "## 七、当前证据缺口")
   for (i in seq_len(nrow(gaps_df))) {
     row <- gaps_df[i, ]
     lines <- c(lines, paste0("- ", row$器官, ": ", row$缺口, " 处理原则: ", row$SOP处理原则))
   }
 
-  lines <- c(lines, "", "## 五、后续工作", "1. 对需补齐的端点执行曲线数字化。", "2. 数字化结果仅进入附录，不直接覆盖主表。", "3. 经科室审核后再形成最终中文版 SOP 条文。", "")
+  lines <- c(
+    lines,
+    "",
+    "## 八、数字化附录使用规则",
+    "1. 对需补齐的端点执行曲线数字化时，必须记录图号、坐标轴校准方法、提取人和日期。",
+    "2. 若原文给出的是阈值表述，如 <5%，则附录中应保留原表述，不强行转写为精确值。",
+    "3. 数字化结果仅进入附录，不直接覆盖主表。",
+    "",
+    "## 九、审核与更新建议",
+    "1. 先由物理师与放疗医师共同确认主条款摘要是否符合本中心计划习惯。",
+    "2. 再决定是否启动 Rectum、Vagina 等曲线数字化补充工作。",
+    "3. 经科室审核后，再形成最终中文版 SOP 条文与签发版文档。",
+    ""
+  )
 
   out <- file.path(output_dir, "EMBRACE_SOP_Core_Text.md")
   writeLines(lines, out, useBytes = TRUE)
@@ -306,6 +383,11 @@ create_clinical_standard_word <- function(output_dir = here::here("output", "tab
   officer <- asNamespace("officer")
   data <- load_data_for_clinical_tables()
   out <- file.path(output_dir, "EMBRACE_Clinical_Standard_Guideline.docx")
+  tmp_out <- file.path(output_dir, "EMBRACE_Clinical_Standard_Guideline.tmp.docx")
+  fallback_out <- file.path(
+    output_dir,
+    paste0("EMBRACE_Clinical_Standard_Guideline_", format(Sys.time(), "%Y%m%d_%H%M%S"), ".docx")
+  )
 
   doc <- officer$read_docx()
   doc <- officer$body_add_par(doc, "EMBRACE 宫颈放疗 OAR 晚期毒性科室规范草案", style = "heading 1")
@@ -357,8 +439,22 @@ create_clinical_standard_word <- function(output_dir = here::here("output", "tab
 
   doc <- add_table_block(doc, "十二、参考文献信息", NULL, data$literature)
 
-  print(doc, target = out)
-  out
+  if (file.exists(tmp_out)) {
+    unlink(tmp_out)
+  }
+  print(doc, target = tmp_out)
+  if (file.exists(out)) {
+    unlink(out)
+  }
+  renamed <- file.rename(tmp_out, out)
+  if (isTRUE(renamed)) {
+    return(out)
+  }
+
+  file.copy(tmp_out, fallback_out, overwrite = TRUE)
+  unlink(tmp_out)
+  warning("Primary Word output was locked. Wrote fallback file instead: ", fallback_out)
+  fallback_out
 }
 
 main_generate_clinical_tables <- function() {

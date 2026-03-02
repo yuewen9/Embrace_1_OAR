@@ -42,3 +42,8 @@ packrat/
 
 # Renviron
 .env
+
+# Word lock/temp
+output/tables/*.tmp.docx
+output/tables/~$*.docx
+output/tables/EMBRACE_Clinical_Standard_Guideline_*.docx
