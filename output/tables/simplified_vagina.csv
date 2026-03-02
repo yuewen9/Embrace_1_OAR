@@ -1,0 +1,8 @@
+约束层级,剂量指标,剂量EQD2_Gy,分级,终点,风险2年_pct,风险3年_pct,风险4年_pct,风险5年_pct,剂量信息,风险信息
+Model,RV-RP,55,G≥2,Stenosis,16,NA,NA,NA,RV-RP = 55 Gy,2年: 16%
+Model,RV-RP,65,G≥2,Stenosis,20,NA,NA,NA,RV-RP = 65 Gy,2年: 20%
+Model,RV-RP,75,G≥2,Stenosis,27,NA,NA,NA,RV-RP = 75 Gy,2年: 27%
+Model,RV-RP,85,G≥2,Stenosis,34,NA,NA,NA,RV-RP = 85 Gy,2年: 34%
+Model,RV-RP,95,G≥2,Stenosis,43,NA,NA,NA,RV-RP = 95 Gy,2年: 43%
+Soft,RV-RP,65,G≥2,Stenosis,21,NA,NA,NA,RV-RP = 65 Gy,2年: 21%
+Soft,RV-RP,65,G≥2,Stenosis,20,NA,NA,NA,RV-RP = 65 Gy,2年: 20%

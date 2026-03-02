@@ -1,0 +1,17 @@
+约束层级,剂量指标,剂量EQD2_Gy,分级,终点,风险2年_pct,风险3年_pct,风险4年_pct,风险5年_pct,剂量信息,风险信息
+PRO,D2cm³,75,Very much,Pain (EORTC CX24),NA,NA,5,NA,D2cm³ = 75 Gy,4年: 5%
+PRO,D2cm³,75,Very much,Difficulty voiding (EORTC CX24),NA,NA,3,NA,D2cm³ = 75 Gy,4年: 3%
+PRO,D2cm³,75,≥Quite a bit,Difficulty voiding (EORTC CX24),NA,NA,14,NA,D2cm³ = 75 Gy,4年: 14%
+PRO,D2cm³,85,Very much,Pain (EORTC CX24),NA,NA,15,NA,D2cm³ = 85 Gy,4年: 15%
+PRO,D2cm³,85,Very much,Difficulty voiding (EORTC CX24),NA,NA,11,NA,D2cm³ = 85 Gy,4年: 11%
+PRO,D2cm³,85,≥Quite a bit,Difficulty voiding (EORTC CX24),NA,NA,21,NA,D2cm³ = 85 Gy,4年: 21%
+Soft,D2cm³,75,G≥2,Cystitis,NA,NA,8,NA,D2cm³ = 75 Gy,4年: 8%
+Soft,D2cm³,75,G≥2,Bleeding,NA,NA,1.5,NA,D2cm³ = 75 Gy,4年: 1.5%
+Soft,D2cm³,80,G≥2,Cystitis,NA,NA,13,NA,D2cm³ = 80 Gy,4年: 13%
+Soft,D2cm³,80,G≥2,Fistula,NA,NA,0.3,NA,D2cm³ = 80 Gy,4年: 0.3%
+Soft,D2cm³,80,G≥2,Any bladder morbidity,NA,NA,NA,NA,D2cm³ = 80 Gy,NA
+Soft,D2cm³,82.5,G≥2,Fistula,NA,NA,2,NA,D2cm³ = 82.5 Gy,4年: 2%
+Soft,D2cm³,82.5,G≥2,Any bladder morbidity,NA,NA,NA,NA,D2cm³ = 82.5 Gy,NA
+Soft,D2cm³,85,G≥2,Fistula,NA,NA,1.4,NA,D2cm³ = 85 Gy,4年: 1.4%
+Soft,D2cm³,85,G≥2,Any bladder morbidity,NA,NA,NA,NA,D2cm³ = 85 Gy,NA
+Soft,D2cm³,90,G≥2,Bleeding,NA,NA,7.5,NA,D2cm³ = 90 Gy,4年: 7.5%

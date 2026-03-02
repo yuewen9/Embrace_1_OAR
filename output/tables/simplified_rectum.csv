@@ -1,0 +1,18 @@
+约束层级,剂量指标,剂量EQD2_Gy,分级,终点,风险2年_pct,风险3年_pct,风险4年_pct,风险5年_pct,剂量信息,风险信息
+Hard,D2cm³,75,G≥2,Fistula,NA,12.5,NA,NA,D2cm³ = 75 Gy,3年: 12.5%
+Model,D2cm³,60,G2–4,Overall rectal morbidity,NA,6,NA,NA,D2cm³ = 60 Gy,3年: 6%
+Model,D2cm³,65,G2–4,Overall rectal morbidity,NA,7.9,NA,NA,D2cm³ = 65 Gy,3年: 7.9%
+Model,D2cm³,70,G2–4,Overall rectal morbidity,NA,10.2,NA,NA,D2cm³ = 70 Gy,3年: 10.2%
+Model,D2cm³,75,G2–4,Overall rectal morbidity,NA,13.1,NA,NA,D2cm³ = 75 Gy,3年: 13.1%
+Observed,D2cm³,NA,G2–4,Overall rectal morbidity,NA,10.3,NA,NA,见备注,3年: 10.3%
+Observed,D2cm³,NA,G3–4,Overall rectal morbidity,NA,2.3,NA,NA,见备注,3年: 2.3%
+Observed,D2cm³,NA,G2–4,Bleeding,NA,5.4,NA,NA,见备注,3年: 5.4%
+Observed,D2cm³,NA,G3–4,Bleeding,NA,1.4,NA,NA,见备注,3年: 1.4%
+Observed,D2cm³,NA,G2–4,Proctitis,NA,5.8,NA,NA,见备注,3年: 5.8%
+Observed,D2cm³,NA,G3–4,Proctitis,NA,0.6,NA,NA,见备注,3年: 0.6%
+Observed,D2cm³,NA,G2–4,Fistula,NA,1.4,NA,NA,见备注,3年: 1.4%
+Observed,D2cm³,NA,G3–4,Fistula,NA,0.6,NA,NA,见备注,3年: 0.6%
+Observed,D2cm³,NA,G2–4,Stenosis,NA,0.8,NA,NA,见备注,3年: 0.8%
+Observed,NA,NA,G≥2,Bleeding,NA,NA,NA,4.8,见备注,5年: 4.8%
+Soft,D2cm³,65,G≥2,Proctitis,NA,2.9,NA,NA,D2cm³ = 65 Gy,3年: 2.9%
+Soft,D2cm³,65,G≥2,Bleeding,NA,NA,NA,NA,D2cm³ = 65 Gy,NA

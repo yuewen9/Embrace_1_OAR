@@ -1,0 +1,44 @@
+# R specific
+.Rhistory
+.RData
+.Rproj.user
+.Renviron
+
+# Output directories
+output/*.png
+output/*.pdf
+output/*.html
+output/*.xlsx
+output/*.docx
+
+# Processed data (can be regenerated)
+data/processed/*.csv
+data/processed/*.rds
+
+# Raw data (if contains patient information)
+data/raw/*.*
+
+# Temporary files
+*.tmp
+*.bak
+*~
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# IDE specific
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# RStudio specific
+.Rproj.user
+*.Rproj
+
+# Packrat
+packrat/
+
+# Renviron
+.env

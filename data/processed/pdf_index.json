@@ -1,0 +1,103 @@
+{
+  "rectum": {
+    "file": ["EMBRACE_rectum.pdf"],
+    "original_file": ["late rectal morbidity.pdf"],
+    "authors": ["Mazeron R, Fokdal LU, Kirchheiner K, et al."],
+    "title": ["Dose-volume effect relationships for late rectal morbidity in patients treated with chemoradiation and MRI-guided adaptive brachytherapy for locally advanced cervical cancer: Results from the prospective EMBRACE study"],
+    "journal": ["Radiotherapy and Oncology"],
+    "year": [2016],
+    "volume": ["120"],
+    "issue": ["3"],
+    "pages": ["412-419"],
+    "doi": ["10.1016/j.radonc.2016.06.006"],
+    "pmid": [27396811],
+    "key_findings": [
+      ["3年KM actuarial estimate"],
+      ["Probit模型剂量-响应关系"],
+      ["D2cm³≥75Gy: 瘘风险12.5%"],
+      ["D2cm³<65Gy: 出血风险减半"]
+    ],
+    "data_extracts": [
+      ["G2–4总毒性: D2cm³=60/65/70/75Gy → 6.0%/7.9%/10.2%/13.1%"],
+      ["瘘: D2cm³≥75Gy组3年风险12.5%"],
+      ["出血: 3年KM 5.4%, G3-4为1.4%"],
+      ["直肠炎: 3年KM 5.8%, G3-4为0.6%"]
+    ]
+  },
+  "bladder": {
+    "file": ["EMBRACE_bladder.pdf"],
+    "original_file": ["bladder fistula, bleeding and cystitis.pdf"],
+    "authors": ["Spampinato S, Fokdal LU, Pötter R, et al."],
+    "title": ["Risk factors and dose-effects for bladder fistula, bleeding and cystitis after radiotherapy with image-guided adaptive brachytherapy for cervical cancer: An EMBRACE analysis"],
+    "journal": ["Radiotherapy and Oncology"],
+    "year": [2021],
+    "volume": ["158"],
+    "pages": ["312-320"],
+    "doi": ["10.1016/j.radonc.2021.01.019"],
+    "pmid": [33545254],
+    "key_findings": [
+      ["4年actuarial estimate"],
+      ["D2cm³=75Gy: 膀胱炎G≥2风险8%"],
+      ["D2cm³=90Gy: 出血风险7.5%"],
+      ["EORTC PRO数据可用"]
+    ],
+    "data_extracts": [
+      ["膀胱炎: D2cm³=75Gy → 8%, 80Gy → 13% (4年)"],
+      ["出血: D2cm³=75Gy → 1.5%, 90Gy → 7.5% (4年)"],
+      ["瘘: 粗发生率<80Gy=0.3%, 80-85Gy=2%"],
+      ["PRO排尿痛: D2cm³=75Gy → 5%, >85Gy → 15%"]
+    ]
+  },
+  "vagina": {
+    "file": ["EMBRACE_vagina.pdf"],
+    "original_file": ["vaginal stenosis.pdf"],
+    "authors": ["Kirchheiner K, Nout RA, Lindegaard JC, et al."],
+    "title": ["Dose-effect relationship and risk factors for vaginal stenosis after definitive radio(chemo)therapy with image-guided brachytherapy for locally advanced cervical cancer in the EMBRACE study"],
+    "journal": ["Radiotherapy and Oncology"],
+    "year": [2016],
+    "volume": ["118"],
+    "issue": ["1"],
+    "pages": ["160-166"],
+    "doi": ["10.1016/j.radonc.2015.12.025"],
+    "pmid": [26780997],
+    "key_findings": [
+      ["2年KM actuarial estimate"],
+      ["RV-RP≤65Gy推荐"],
+      ["模型: RV-RP=55/65/75/85Gy → 16%/20%/27%/34%"],
+      ["G3狭窄约1%"]
+    ],
+    "data_extracts": [
+      ["2年KM: 狭窄G≥2为21%"],
+      ["RV-RP模型预测: 55Gy=16%, 65Gy=20%, 75Gy=27%, 85Gy=34%, 95Gy=43%"],
+      ["G1: 不影响功能"],
+      ["G2: 影响功能"],
+      ["G3: 完全闭锁且不可手术纠正"]
+    ]
+  },
+  "gi": {
+    "file": ["EMBRACE_gi.pdf"],
+    "original_file": ["severity and persistency of late gastrointestinal.pdf"],
+    "authors": ["Spampinato S, Fokdal LU, Pötter R, et al."],
+    "title": ["Severity and Persistency of Late Gastrointestinal Morbidity in Patients with Locally Advanced Cervical Cancer: An EMBRACE Analysis"],
+    "journal": ["International Journal of Radiation Oncology Biology Physics"],
+    "year": [2022],
+    "volume": ["112"],
+    "issue": ["1"],
+    "pages": ["178-188"],
+    "doi": ["10.1016/j.ijrobp.2021.09.044"],
+    "pmid": [34678431],
+    "key_findings": [
+      ["5年预测风险表(Table 4)"],
+      ["Low/High intensity情景"],
+      ["LN状态影响风险"],
+      ["出血: D2cm³<65Gy→<5%, >70Gy→16%"]
+    ],
+    "data_extracts": [
+      ["Anus/rectum Low intensity: G≥3=1.6%, G≥2腹泻=6.9%"],
+      ["Anus/rectum High intensity: G≥3=10.1%, G≥2腹泻=20.2%"],
+      ["Sigmoid: LN阴性G≥3=1.0%, LN阳性G≥3=2.9%"],
+      ["Colon: LN阴性G≥3=0.5%, LN阳性G≥3=2.9%"],
+      ["Pooled G≥3: LN阴性=3.2%, LN阳性=9.0%"]
+    ]
+  }
+}

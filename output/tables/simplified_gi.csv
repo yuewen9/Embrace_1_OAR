@@ -1,0 +1,23 @@
+约束层级,剂量指标,剂量EQD2_Gy,分级,终点,风险2年_pct,风险3年_pct,风险4年_pct,风险5年_pct,剂量信息,风险信息
+Hard,Mixed,NA,G≥3,Pooled G≥3,NA,NA,NA,1.6,见备注,5年: 1.6%
+Soft,D2cm³,65,G≥2,Bleeding,NA,NA,NA,5,D2cm³ = 65 Gy,5年: 5%
+Soft,D2cm³,70,G≥2,Bleeding,NA,NA,NA,16,D2cm³ = 70 Gy,5年: 16%
+Soft,Mixed,NA,G≥2,Diarrhea,NA,NA,NA,6.9,见备注,5年: 6.9%
+Soft,Mixed,NA,G≥2,Proctitis,NA,NA,NA,3.9,见备注,5年: 3.9%
+Soft,Mixed,NA,G≥2,Bleeding,NA,NA,NA,4.1,见备注,5年: 4.1%
+Soft,Mixed,NA,G≥2,Flatulence,NA,NA,NA,4.6,见备注,5年: 4.6%
+Soft,Mixed,NA,G≥2,Pooled G≥2,NA,NA,NA,17.3,见备注,5年: 17.3%
+Soft,Mixed,NA,G≥3,Pooled G≥3,NA,NA,NA,10.1,见备注,5年: 10.1%
+Soft,Mixed,NA,G≥2,Diarrhea,NA,NA,NA,20.2,见备注,5年: 20.2%
+Soft,Mixed,NA,G≥2,Proctitis,NA,NA,NA,8,见备注,5年: 8%
+Soft,Mixed,NA,G≥2,Bleeding,NA,NA,NA,8.6,见备注,5年: 8.6%
+Soft,Mixed,NA,G≥2,Pooled G≥2,NA,NA,NA,28,见备注,5年: 28%
+Soft,Mixed,NA,G≥3,Sigmoid G≥3,NA,NA,NA,1,见备注,5年: 1%
+Soft,Mixed,NA,G≥3,Sigmoid G≥3,NA,NA,NA,2.9,见备注,5年: 2.9%
+Soft,Mixed,NA,G≥3,Colon G≥3,NA,NA,NA,0.5,见备注,5年: 0.5%
+Soft,Mixed,NA,G≥3,Colon G≥3,NA,NA,NA,2.9,见备注,5年: 2.9%
+Soft,Mixed,NA,G≥3,Pooled G≥3,NA,NA,NA,3.2,见备注,5年: 3.2%
+Soft,Mixed,NA,G≥3,Pooled G≥3,NA,NA,NA,9,见备注,5年: 9%
+Soft,Mixed,NA,G≥3,Pooled G≥3,NA,NA,NA,15.7,见备注,5年: 15.7%
+Soft,Mixed,NA,G≥2,Pooled G≥2,NA,NA,NA,17.3,见备注,5年: 17.3%
+Soft,Mixed,NA,G≥2,Pooled G≥2,NA,NA,NA,28,见备注,5年: 28%
