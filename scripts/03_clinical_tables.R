@@ -224,6 +224,8 @@ make_term_sheet <- function() {
       "RV-RP",
       "GI low intensity",
       "GI high intensity",
+      "GI pooled G>=2",
+      "GI pooled G>=3",
       "GI very high intensity / LN positive",
       "author_scenario"
     ),
@@ -231,6 +233,8 @@ make_term_sheet <- function() {
       "Recto-vaginal reference point，源于参考点报告体系。在本文献引用中保留其原始定义与可比性，不宜直接等同于现代体积参数。",
       "作者情景预测中的低强度示例条件：EBRT 45 Gy，Rectum D2cm3 60 Gy，Bowel D2cm3 50 Gy。",
       "作者情景预测中的高强度示例条件：EBRT 50 Gy，Rectum D2cm3 70 Gy，Bowel D2cm3 70 Gy。",
+      "作者报告的 pooled/composite GI 终点，反映 G>=2 下消化道相关毒性的总体风险，不等于单项症状风险的算术相加。当前项目中与 diarrhea、proctitis、bleeding、flatulence 并列保存。",
+      "作者报告的 pooled/composite severe GI 终点，反映 G>=3 GI 毒性的总体风险，不应解释为单一解剖部位事件，也不等于单项严重毒性的算术相加。",
       "作者表中用于 LN positive 更高强度情景的标签，应按原表理解，不宜在无原始说明时自行改写为单一剂量阈值。",
       "作者论文中直接给出的情景预测值。GI low/high intensity 属于此类，不能写成单一 hard constraint。"
     )
@@ -416,16 +420,22 @@ create_gi_briefing_markdown <- function(output_dir = here::here("output", "table
     "## 二、核心结论",
     "1. GI 部分宜按作者情景预测引用，不宜改写成单一 hard constraint。",
     "2. 引用 low/high intensity 时，必须同时写明其组成条件，避免误读为单独阈值标签。",
-    "3. LN positive 的更高强度情景应按原表标签保留，不宜在无原始说明时自行简化。",
+    "3. pooled G>=2 与 pooled G>=3 为作者定义的 pooled/composite 终点，反映总体 GI 风险，不等于单项毒性的算术相加。",
+    "4. LN positive 的更高强度情景应按原表标签保留，不宜在无原始说明时自行简化。",
     "",
     "## 三、建议在汇报中直接展示的情景",
     "- Low intensity: EBRT 45 Gy; Rectum D2cm3 60 Gy; Bowel D2cm3 50 Gy; 5y pooled G>=3 1.6%, pooled G>=2 17.3%",
     "- High intensity: EBRT 50 Gy; Rectum D2cm3 70 Gy; Bowel D2cm3 70 Gy; 5y pooled G>=3 10.1%, pooled G>=2 28.0%",
     "",
-    "## 四、建议科室确认的点",
+    "## 四、风险边界提醒",
+    "1. pooled G>=2 与 pooled G>=3 均按作者原始 pooled/composite 终点理解，不拆解成单项终点求和。",
+    "2. 当前主数字为 5 年情景预测值，分级口径采用 CTCAE v3.0。",
+    "",
+    "## 五、建议科室确认的点",
     "1. 是否接受在正式 SOP 中将 GI 保留为情景化风险提示，而非硬阈值。",
     "2. 是否要求所有 low/high intensity 表述均附带 EBRT 与 OAR 组合条件。",
-    "3. 对 LN positive 情景，是否仅保留作者原表标签而不再做本中心二次细分。",
+    "3. 是否接受 pooled G>=2 / pooled G>=3 作为总体风险表述，而不拆写成单项求和。",
+    "4. 对 LN positive 情景，是否仅保留作者原表标签而不再做本中心二次细分。",
     ""
   )
 
@@ -844,6 +854,7 @@ create_sop_core_markdown <- function(output_dir = here::here("output", "tables")
     "2. `author_observed` 指作者正文或表格直接报告的观察值，如 KM、actuarial、粗发生率或 PRO。",
     "3. `author_model` 指作者论文中直接给出的模型预测点，不包含本项目外推。",
     "4. `author_scenario` 指作者论文中直接给出的情景预测值，如 GI Table 4。",
+    "5. GI 中的 `pooled G>=2` 与 `pooled G>=3` 为作者定义的 pooled/composite 终点，表示总体毒性风险，不代表单项终点风险的算术和。",
     "",
     "## 五、证据使用原则",
     "1. SOP 主表仅采用作者明示值。",
@@ -876,6 +887,7 @@ create_sop_core_markdown <- function(output_dir = here::here("output", "tables")
     "",
     "4. 胃肠道",
     "胃肠道部分不宜写成单一 hard constraint，应保留为情景预测管理方式。",
+    "其中 pooled G>=2 与 pooled G>=3 应理解为作者定义的 pooled/composite GI 终点，反映总体风险，不应按单项终点简单相加解释。",
     "对 low intensity 情景，可引用 5 年 pooled G>=3 风险 1.6% 与 pooled G>=2 风险 17.3%；并建议同时注明示例条件为 EBRT 45 Gy、Rectum D2cm3 60 Gy、Bowel D2cm3 50 Gy。",
     "对 high intensity 情景，可引用 5 年 pooled G>=3 风险 10.1% 与 pooled G>=2 风险 28.0%；并建议同时注明示例条件为 EBRT 50 Gy、Rectum D2cm3 70 Gy、Bowel D2cm3 70 Gy。",
     "",
@@ -1128,7 +1140,8 @@ create_gi_briefing_word <- function(output_dir = here::here("output", "tables"))
   for (line in c(
     "1. GI 部分宜按作者情景预测引用，不宜改写成单一 hard constraint。",
     "2. 引用 low/high intensity 时，必须同时写明其组成条件，避免误读为单独阈值标签。",
-    "3. LN positive 的更高强度情景应按原表标签保留，不宜在无原始说明时自行简化。"
+    "3. pooled G>=2 与 pooled G>=3 为作者定义的 pooled/composite 终点，反映总体 GI 风险，不等于单项毒性的算术相加。",
+    "4. LN positive 的更高强度情景应按原表标签保留，不宜在无原始说明时自行简化。"
   )) {
     doc <- officer$body_add_par(doc, line, style = "Normal")
   }
@@ -1139,11 +1152,19 @@ create_gi_briefing_word <- function(output_dir = here::here("output", "tables"))
   )) {
     doc <- officer$body_add_par(doc, line, style = "Normal")
   }
-  doc <- officer$body_add_par(doc, "三、建议科室确认的点", style = "heading 2")
+  doc <- officer$body_add_par(doc, "三、风险边界提醒", style = "heading 2")
+  for (line in c(
+    "1. pooled G>=2 与 pooled G>=3 均按作者原始 pooled/composite 终点理解，不拆解成单项终点求和。",
+    "2. 当前主数字为 5 年情景预测值，分级口径采用 CTCAE v3.0。"
+  )) {
+    doc <- officer$body_add_par(doc, line, style = "Normal")
+  }
+  doc <- officer$body_add_par(doc, "四、建议科室确认的点", style = "heading 2")
   for (line in c(
     "1. 是否接受在正式 SOP 中将 GI 保留为情景化风险提示，而非硬阈值。",
     "2. 是否要求所有 low/high intensity 表述均附带 EBRT 与 OAR 组合条件。",
-    "3. 对 LN positive 情景，是否仅保留作者原表标签而不再做本中心二次细分。"
+    "3. 是否接受 pooled G>=2 / pooled G>=3 作为总体风险表述，而不拆写成单项求和。",
+    "4. 对 LN positive 情景，是否仅保留作者原表标签而不再做本中心二次细分。"
   )) {
     doc <- officer$body_add_par(doc, line, style = "Normal")
   }

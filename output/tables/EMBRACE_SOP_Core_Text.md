@@ -1,6 +1,6 @@
 # EMBRACE 宫颈放疗 OAR 晚期毒性科室规范草案
 
-生成时间: 2026-03-02 21:28:44.396186
+生成时间: 2026-03-02 21:37:42.24332
 
 ## 一、目的
 本文件用于宫颈癌放疗中 EMBRACE 相关 OAR 晚期毒性证据整理，供科室 SOP 起草、讨论、审核与版本更新使用。
@@ -20,6 +20,7 @@
 2. `author_observed` 指作者正文或表格直接报告的观察值，如 KM、actuarial、粗发生率或 PRO。
 3. `author_model` 指作者论文中直接给出的模型预测点，不包含本项目外推。
 4. `author_scenario` 指作者论文中直接给出的情景预测值，如 GI Table 4。
+5. GI 中的 `pooled G>=2` 与 `pooled G>=3` 为作者定义的 pooled/composite 终点，表示总体毒性风险，不代表单项终点风险的算术和。
 
 ## 五、证据使用原则
 1. SOP 主表仅采用作者明示值。
@@ -50,6 +51,7 @@ RV-RP 不高于 65 Gy 可作为 planning aim；建议注明 RV-RP 为 recto-vagi
 
 4. 胃肠道
 胃肠道部分不宜写成单一 hard constraint，应保留为情景预测管理方式。
+其中 pooled G>=2 与 pooled G>=3 应理解为作者定义的 pooled/composite GI 终点，反映总体风险，不应按单项终点简单相加解释。
 对 low intensity 情景，可引用 5 年 pooled G>=3 风险 1.6% 与 pooled G>=2 风险 17.3%；并建议同时注明示例条件为 EBRT 45 Gy、Rectum D2cm3 60 Gy、Bowel D2cm3 50 Gy。
 对 high intensity 情景，可引用 5 年 pooled G>=3 风险 10.1% 与 pooled G>=2 风险 28.0%；并建议同时注明示例条件为 EBRT 50 Gy、Rectum D2cm3 70 Gy、Bowel D2cm3 70 Gy。
 
