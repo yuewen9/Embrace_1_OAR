@@ -218,6 +218,25 @@ make_evidence_rules_sheet <- function() {
   )
 }
 
+make_term_sheet <- function() {
+  tibble(
+    术语 = c(
+      "RV-RP",
+      "GI low intensity",
+      "GI high intensity",
+      "GI very high intensity / LN positive",
+      "author_scenario"
+    ),
+    说明 = c(
+      "Recto-vaginal reference point，源于参考点报告体系。在本文献引用中保留其原始定义与可比性，不宜直接等同于现代体积参数。",
+      "作者情景预测中的低强度示例条件：EBRT 45 Gy，Rectum D2cm3 60 Gy，Bowel D2cm3 50 Gy。",
+      "作者情景预测中的高强度示例条件：EBRT 50 Gy，Rectum D2cm3 70 Gy，Bowel D2cm3 70 Gy。",
+      "作者表中用于 LN positive 更高强度情景的标签，应按原表理解，不宜在无原始说明时自行改写为单一剂量阈值。",
+      "作者论文中直接给出的情景预测值。GI low/high intensity 属于此类，不能写成单一 hard constraint。"
+    )
+  )
+}
+
 make_gap_sheet <- function() {
   tibble(
     器官 = c("Rectum", "Bladder", "Vagina", "GI"),
@@ -357,6 +376,7 @@ create_clinical_standard_excel <- function(output_dir = here::here("output", "ta
   sheets <- list(
     "封面" = make_cover_sheet(),
     "职责分工" = make_responsibility_sheet(),
+    "术语说明" = make_term_sheet(),
     "SOP主表_摘要" = make_sop_summary_sheet(),
     "计划审核记录模板" = make_review_template_sheet(),
     "证据分层规则" = make_evidence_rules_sheet(),
@@ -379,6 +399,38 @@ create_clinical_standard_excel <- function(output_dir = here::here("output", "ta
 
   out <- file.path(output_dir, "EMBRACE_Clinical_Standard_Tables.xlsx")
   saveWorkbook(wb, out, overwrite = TRUE)
+  out
+}
+
+create_gi_briefing_markdown <- function(output_dir = here::here("output", "tables")) {
+  fs::dir_create(output_dir, recurse = TRUE)
+
+  lines <- c(
+    "# EMBRACE GI 科室汇报摘要",
+    "",
+    paste0("生成时间: ", Sys.time()),
+    "",
+    "## 一、汇报目的",
+    "本摘要用于科室讨论 EMBRACE 胃肠道晚期毒性情景预测结果在本中心 SOP 中的使用边界。",
+    "",
+    "## 二、核心结论",
+    "1. GI 部分宜按作者情景预测引用，不宜改写成单一 hard constraint。",
+    "2. 引用 low/high intensity 时，必须同时写明其组成条件，避免误读为单独阈值标签。",
+    "3. LN positive 的更高强度情景应按原表标签保留，不宜在无原始说明时自行简化。",
+    "",
+    "## 三、建议在汇报中直接展示的情景",
+    "- Low intensity: EBRT 45 Gy; Rectum D2cm3 60 Gy; Bowel D2cm3 50 Gy; 5y pooled G>=3 1.6%, pooled G>=2 17.3%",
+    "- High intensity: EBRT 50 Gy; Rectum D2cm3 70 Gy; Bowel D2cm3 70 Gy; 5y pooled G>=3 10.1%, pooled G>=2 28.0%",
+    "",
+    "## 四、建议科室确认的点",
+    "1. 是否接受在正式 SOP 中将 GI 保留为情景化风险提示，而非硬阈值。",
+    "2. 是否要求所有 low/high intensity 表述均附带 EBRT 与 OAR 组合条件。",
+    "3. 对 LN positive 情景，是否仅保留作者原表标签而不再做本中心二次细分。",
+    ""
+  )
+
+  out <- file.path(output_dir, "EMBRACE_GI_Briefing.md")
+  writeLines(lines, out, useBytes = TRUE)
   out
 }
 
@@ -743,18 +795,70 @@ create_clinical_standard_word_simplified <- function(output_dir = here::here("ou
   fallback_out
 }
 
+create_gi_briefing_word <- function(output_dir = here::here("output", "tables")) {
+  if (!has_officer) {
+    return(NULL)
+  }
+
+  officer <- asNamespace("officer")
+  out <- file.path(output_dir, "EMBRACE_GI_Briefing.docx")
+  tmp_out <- file.path(output_dir, "EMBRACE_GI_Briefing.tmp.docx")
+
+  doc <- officer$read_docx()
+  doc <- officer$body_add_par(doc, "EMBRACE GI 科室汇报摘要", style = "heading 1")
+  doc <- officer$body_add_par(doc, paste("生成时间：", Sys.time()), style = "Normal")
+  doc <- officer$body_add_par(doc, "用途：用于科室讨论 GI 情景预测结果在 SOP 中的引用方式。", style = "Normal")
+  doc <- officer$body_add_par(doc, "一、核心结论", style = "heading 2")
+  for (line in c(
+    "1. GI 部分宜按作者情景预测引用，不宜改写成单一 hard constraint。",
+    "2. 引用 low/high intensity 时，必须同时写明其组成条件，避免误读为单独阈值标签。",
+    "3. LN positive 的更高强度情景应按原表标签保留，不宜在无原始说明时自行简化。"
+  )) {
+    doc <- officer$body_add_par(doc, line, style = "Normal")
+  }
+  doc <- officer$body_add_par(doc, "二、建议在汇报中直接展示的情景", style = "heading 2")
+  for (line in c(
+    "Low intensity: EBRT 45 Gy; Rectum D2cm3 60 Gy; Bowel D2cm3 50 Gy; 5y pooled G>=3 1.6%, pooled G>=2 17.3%",
+    "High intensity: EBRT 50 Gy; Rectum D2cm3 70 Gy; Bowel D2cm3 70 Gy; 5y pooled G>=3 10.1%, pooled G>=2 28.0%"
+  )) {
+    doc <- officer$body_add_par(doc, line, style = "Normal")
+  }
+  doc <- officer$body_add_par(doc, "三、建议科室确认的点", style = "heading 2")
+  for (line in c(
+    "1. 是否接受在正式 SOP 中将 GI 保留为情景化风险提示，而非硬阈值。",
+    "2. 是否要求所有 low/high intensity 表述均附带 EBRT 与 OAR 组合条件。",
+    "3. 对 LN positive 情景，是否仅保留作者原表标签而不再做本中心二次细分。"
+  )) {
+    doc <- officer$body_add_par(doc, line, style = "Normal")
+  }
+
+  if (file.exists(tmp_out)) {
+    unlink(tmp_out)
+  }
+  print(doc, target = tmp_out)
+  if (file.exists(out)) {
+    unlink(out)
+  }
+  file.rename(tmp_out, out)
+  out
+}
+
 main_generate_clinical_tables <- function() {
   excel_file <- create_clinical_standard_excel()
   word_file <- create_clinical_standard_word()
   markdown_file <- create_sop_core_markdown()
   simplified_word_file <- create_clinical_standard_word_simplified()
   simplified_markdown_file <- create_sop_simplified_markdown()
+  gi_briefing_word_file <- create_gi_briefing_word()
+  gi_briefing_markdown_file <- create_gi_briefing_markdown()
   list(
     excel_file = excel_file,
     word_file = word_file,
     markdown_file = markdown_file,
     simplified_word_file = simplified_word_file,
-    simplified_markdown_file = simplified_markdown_file
+    simplified_markdown_file = simplified_markdown_file,
+    gi_briefing_word_file = gi_briefing_word_file,
+    gi_briefing_markdown_file = gi_briefing_markdown_file
   )
 }
 
