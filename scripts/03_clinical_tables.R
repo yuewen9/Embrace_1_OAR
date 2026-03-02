@@ -434,6 +434,37 @@ create_gi_briefing_markdown <- function(output_dir = here::here("output", "table
   out
 }
 
+create_gi_meeting_outline_markdown <- function(output_dir = here::here("output", "tables")) {
+  fs::dir_create(output_dir, recurse = TRUE)
+
+  lines <- c(
+    "# EMBRACE GI 会议提纲（一页版）",
+    "",
+    paste0("生成时间: ", Sys.time()),
+    "",
+    "## 1. 会议结论建议",
+    "- GI 部分按作者情景预测保留，不写成单一 hard constraint。",
+    "- 所有 low/high intensity 表述必须带组成条件。",
+    "",
+    "## 2. 建议直接展示的两个情景",
+    "- Low intensity: EBRT 45 Gy; Rectum D2cm3 60 Gy; Bowel D2cm3 50 Gy; 5y pooled G>=3 1.6%, pooled G>=2 17.3%",
+    "- High intensity: EBRT 50 Gy; Rectum D2cm3 70 Gy; Bowel D2cm3 70 Gy; 5y pooled G>=3 10.1%, pooled G>=2 28.0%",
+    "",
+    "## 3. 风险边界提醒",
+    "- 这是作者情景预测，不是单一剂量阈值。",
+    "- LN positive 的更高强度情景按原表标签保留，不自行二次细分。",
+    "",
+    "## 4. 需要科室表决的事项",
+    "- 是否接受 GI 仅作为情景化风险提示写入 SOP。",
+    "- 是否要求所有 low/high intensity 在表格和文案中都带条件说明。",
+    ""
+  )
+
+  out <- file.path(output_dir, "EMBRACE_GI_Meeting_Outline.md")
+  writeLines(lines, out, useBytes = TRUE)
+  out
+}
+
 create_sop_simplified_markdown <- function(output_dir = here::here("output", "tables")) {
   fs::dir_create(output_dir, recurse = TRUE)
   summary_df <- make_sop_summary_sheet()
@@ -843,6 +874,58 @@ create_gi_briefing_word <- function(output_dir = here::here("output", "tables"))
   out
 }
 
+create_gi_meeting_outline_word <- function(output_dir = here::here("output", "tables")) {
+  if (!has_officer) {
+    return(NULL)
+  }
+
+  officer <- asNamespace("officer")
+  out <- file.path(output_dir, "EMBRACE_GI_Meeting_Outline.docx")
+  tmp_out <- file.path(output_dir, "EMBRACE_GI_Meeting_Outline.tmp.docx")
+
+  doc <- officer$read_docx()
+  doc <- officer$body_add_par(doc, "EMBRACE GI 会议提纲（一页版）", style = "heading 1")
+  doc <- officer$body_add_par(doc, paste("生成时间：", Sys.time()), style = "Normal")
+  doc <- officer$body_add_par(doc, "1. 会议结论建议", style = "heading 2")
+  for (line in c(
+    "GI 部分按作者情景预测保留，不写成单一 hard constraint。",
+    "所有 low/high intensity 表述必须带组成条件。"
+  )) {
+    doc <- officer$body_add_par(doc, line, style = "Normal")
+  }
+  doc <- officer$body_add_par(doc, "2. 建议直接展示的两个情景", style = "heading 2")
+  for (line in c(
+    "Low intensity: EBRT 45 Gy; Rectum D2cm3 60 Gy; Bowel D2cm3 50 Gy; 5y pooled G>=3 1.6%, pooled G>=2 17.3%",
+    "High intensity: EBRT 50 Gy; Rectum D2cm3 70 Gy; Bowel D2cm3 70 Gy; 5y pooled G>=3 10.1%, pooled G>=2 28.0%"
+  )) {
+    doc <- officer$body_add_par(doc, line, style = "Normal")
+  }
+  doc <- officer$body_add_par(doc, "3. 风险边界提醒", style = "heading 2")
+  for (line in c(
+    "这是作者情景预测，不是单一剂量阈值。",
+    "LN positive 的更高强度情景按原表标签保留，不自行二次细分。"
+  )) {
+    doc <- officer$body_add_par(doc, line, style = "Normal")
+  }
+  doc <- officer$body_add_par(doc, "4. 需要科室表决的事项", style = "heading 2")
+  for (line in c(
+    "是否接受 GI 仅作为情景化风险提示写入 SOP。",
+    "是否要求所有 low/high intensity 在表格和文案中都带条件说明。"
+  )) {
+    doc <- officer$body_add_par(doc, line, style = "Normal")
+  }
+
+  if (file.exists(tmp_out)) {
+    unlink(tmp_out)
+  }
+  print(doc, target = tmp_out)
+  if (file.exists(out)) {
+    unlink(out)
+  }
+  file.rename(tmp_out, out)
+  out
+}
+
 main_generate_clinical_tables <- function() {
   excel_file <- create_clinical_standard_excel()
   word_file <- create_clinical_standard_word()
@@ -851,6 +934,8 @@ main_generate_clinical_tables <- function() {
   simplified_markdown_file <- create_sop_simplified_markdown()
   gi_briefing_word_file <- create_gi_briefing_word()
   gi_briefing_markdown_file <- create_gi_briefing_markdown()
+  gi_meeting_outline_word_file <- create_gi_meeting_outline_word()
+  gi_meeting_outline_markdown_file <- create_gi_meeting_outline_markdown()
   list(
     excel_file = excel_file,
     word_file = word_file,
@@ -858,7 +943,9 @@ main_generate_clinical_tables <- function() {
     simplified_word_file = simplified_word_file,
     simplified_markdown_file = simplified_markdown_file,
     gi_briefing_word_file = gi_briefing_word_file,
-    gi_briefing_markdown_file = gi_briefing_markdown_file
+    gi_briefing_markdown_file = gi_briefing_markdown_file,
+    gi_meeting_outline_word_file = gi_meeting_outline_word_file,
+    gi_meeting_outline_markdown_file = gi_meeting_outline_markdown_file
   )
 }
 
