@@ -567,6 +567,70 @@ create_department_meeting_outline_markdown <- function(output_dir = here::here("
   out
 }
 
+create_rectum_briefing_markdown <- function(output_dir = here::here("output", "tables")) {
+  fs::dir_create(output_dir, recurse = TRUE)
+
+  lines <- c(
+    "# EMBRACE Rectum 科室汇报摘要",
+    "",
+    paste0("生成时间: ", Sys.time()),
+    "",
+    "## 一、汇报目的",
+    "本摘要用于科室讨论 EMBRACE 直肠晚期毒性证据在本中心 SOP 中的写法与使用边界。",
+    "",
+    "## 二、核心结论",
+    "1. D2cm3 >=75 Gy 原则上不建议作为常规计划目标。",
+    "2. D2cm3 <65 Gy 可作为优选方向，但仍需结合靶区覆盖与其他 OAR 约束综合判断。",
+    "3. Rectum 当前最稳妥的主证据是 3 年 KM 和 3 年模型锚点；2-5 年年度表属于数字化附录，不进入主表。",
+    "",
+    "## 三、建议在汇报中直接展示的数字",
+    "- >=75 Gy 组：3y fistula G>=2 = 12.5%",
+    "- 3y overall rectal morbidity 模型点：60/65/70/75 Gy -> 6.0/7.9/10.2/13.1%",
+    "- Whole cohort 3y KM：overall rectal morbidity G2-4 = 10.3%，G3-4 = 2.3%",
+    "",
+    "## 四、建议科室确认的点",
+    "1. 是否接受将 >=75 Gy 作为常规讨论触发线。",
+    "2. 是否将 <65 Gy 明确写为优选方向，而不是硬约束。",
+    "3. 是否允许 Rectum 2-5 年数字化结果仅留在附录，不进入主条款。",
+    ""
+  )
+
+  out <- file.path(output_dir, "EMBRACE_Rectum_Briefing.md")
+  writeLines(lines, out, useBytes = TRUE)
+  out
+}
+
+create_rectum_meeting_outline_markdown <- function(output_dir = here::here("output", "tables")) {
+  fs::dir_create(output_dir, recurse = TRUE)
+
+  lines <- c(
+    "# EMBRACE Rectum 会议提纲（一页版）",
+    "",
+    paste0("生成时间: ", Sys.time()),
+    "",
+    "## 1. 会议结论建议",
+    "- D2cm3 >=75 Gy 原则上不建议作为常规计划目标。",
+    "- D2cm3 <65 Gy 可作为优选方向，但不写成硬约束。",
+    "",
+    "## 2. 建议直接展示的数字",
+    "- >=75 Gy 组：3y fistula G>=2 = 12.5%",
+    "- 3y overall rectal morbidity 模型点：60/65/70/75 Gy -> 6.0/7.9/10.2/13.1%",
+    "",
+    "## 3. 风险边界提醒",
+    "- 当前主表证据以 3 年 KM 和作者模型锚点为主。",
+    "- 2-5 年数字化结果保留在附录，不直接进入主约束数字。",
+    "",
+    "## 4. 需要科室表决的事项",
+    "- 是否接受将 >=75 Gy 作为科内常规讨论触发线。",
+    "- 是否允许 <65 Gy 仅写成优选方向而非硬约束。",
+    ""
+  )
+
+  out <- file.path(output_dir, "EMBRACE_Rectum_Meeting_Outline.md")
+  writeLines(lines, out, useBytes = TRUE)
+  out
+}
+
 create_sop_simplified_markdown <- function(output_dir = here::here("output", "tables")) {
   fs::dir_create(output_dir, recurse = TRUE)
   summary_df <- make_sop_summary_sheet()
@@ -1171,6 +1235,98 @@ create_department_meeting_outline_word <- function(output_dir = here::here("outp
   out
 }
 
+create_rectum_briefing_word <- function(output_dir = here::here("output", "tables")) {
+  if (!has_officer) {
+    return(NULL)
+  }
+
+  officer <- asNamespace("officer")
+  out <- file.path(output_dir, "EMBRACE_Rectum_Briefing.docx")
+  tmp_out <- file.path(output_dir, "EMBRACE_Rectum_Briefing.tmp.docx")
+
+  doc <- officer$read_docx()
+  doc <- officer$body_add_par(doc, "EMBRACE Rectum 科室汇报摘要", style = "heading 1")
+  doc <- officer$body_add_par(doc, paste("生成时间：", Sys.time()), style = "Normal")
+  doc <- officer$body_add_par(doc, "一、核心结论", style = "heading 2")
+  for (line in c(
+    "1. D2cm3 >=75 Gy 原则上不建议作为常规计划目标。",
+    "2. D2cm3 <65 Gy 可作为优选方向，但仍需结合靶区覆盖与其他 OAR 约束综合判断。",
+    "3. Rectum 当前最稳妥的主证据是 3 年 KM 和 3 年模型锚点；2-5 年年度表属于数字化附录，不进入主表。"
+  )) {
+    doc <- officer$body_add_par(doc, line, style = "Normal")
+  }
+  doc <- officer$body_add_par(doc, "二、建议在汇报中直接展示的数字", style = "heading 2")
+  for (line in c(
+    ">=75 Gy 组：3y fistula G>=2 = 12.5%",
+    "3y overall rectal morbidity 模型点：60/65/70/75 Gy -> 6.0/7.9/10.2/13.1%",
+    "Whole cohort 3y KM：overall rectal morbidity G2-4 = 10.3%，G3-4 = 2.3%"
+  )) {
+    doc <- officer$body_add_par(doc, line, style = "Normal")
+  }
+  doc <- officer$body_add_par(doc, "三、建议科室确认的点", style = "heading 2")
+  for (line in c(
+    "1. 是否接受将 >=75 Gy 作为常规讨论触发线。",
+    "2. 是否将 <65 Gy 明确写为优选方向，而不是硬约束。",
+    "3. 是否允许 Rectum 2-5 年数字化结果仅留在附录，不进入主条款。"
+  )) {
+    doc <- officer$body_add_par(doc, line, style = "Normal")
+  }
+
+  if (file.exists(tmp_out)) unlink(tmp_out)
+  print(doc, target = tmp_out)
+  if (file.exists(out)) unlink(out)
+  file.rename(tmp_out, out)
+  out
+}
+
+create_rectum_meeting_outline_word <- function(output_dir = here::here("output", "tables")) {
+  if (!has_officer) {
+    return(NULL)
+  }
+
+  officer <- asNamespace("officer")
+  out <- file.path(output_dir, "EMBRACE_Rectum_Meeting_Outline.docx")
+  tmp_out <- file.path(output_dir, "EMBRACE_Rectum_Meeting_Outline.tmp.docx")
+
+  doc <- officer$read_docx()
+  doc <- officer$body_add_par(doc, "EMBRACE Rectum 会议提纲（一页版）", style = "heading 1")
+  doc <- officer$body_add_par(doc, paste("生成时间：", Sys.time()), style = "Normal")
+  doc <- officer$body_add_par(doc, "1. 会议结论建议", style = "heading 2")
+  for (line in c(
+    "D2cm3 >=75 Gy 原则上不建议作为常规计划目标。",
+    "D2cm3 <65 Gy 可作为优选方向，但不写成硬约束。"
+  )) {
+    doc <- officer$body_add_par(doc, line, style = "Normal")
+  }
+  doc <- officer$body_add_par(doc, "2. 建议直接展示的数字", style = "heading 2")
+  for (line in c(
+    ">=75 Gy 组：3y fistula G>=2 = 12.5%",
+    "3y overall rectal morbidity 模型点：60/65/70/75 Gy -> 6.0/7.9/10.2/13.1%"
+  )) {
+    doc <- officer$body_add_par(doc, line, style = "Normal")
+  }
+  doc <- officer$body_add_par(doc, "3. 风险边界提醒", style = "heading 2")
+  for (line in c(
+    "当前主表证据以 3 年 KM 和作者模型锚点为主。",
+    "2-5 年数字化结果保留在附录，不直接进入主约束数字。"
+  )) {
+    doc <- officer$body_add_par(doc, line, style = "Normal")
+  }
+  doc <- officer$body_add_par(doc, "4. 需要科室表决的事项", style = "heading 2")
+  for (line in c(
+    "是否接受将 >=75 Gy 作为科内常规讨论触发线。",
+    "是否允许 <65 Gy 仅写成优选方向而非硬约束。"
+  )) {
+    doc <- officer$body_add_par(doc, line, style = "Normal")
+  }
+
+  if (file.exists(tmp_out)) unlink(tmp_out)
+  print(doc, target = tmp_out)
+  if (file.exists(out)) unlink(out)
+  file.rename(tmp_out, out)
+  out
+}
+
 main_generate_clinical_tables <- function() {
   excel_file <- create_clinical_standard_excel()
   word_file <- create_clinical_standard_word()
@@ -1187,6 +1343,10 @@ main_generate_clinical_tables <- function() {
   vagina_meeting_outline_markdown_file <- create_vagina_meeting_outline_markdown()
   department_meeting_outline_word_file <- create_department_meeting_outline_word()
   department_meeting_outline_markdown_file <- create_department_meeting_outline_markdown()
+  rectum_briefing_word_file <- create_rectum_briefing_word()
+  rectum_briefing_markdown_file <- create_rectum_briefing_markdown()
+  rectum_meeting_outline_word_file <- create_rectum_meeting_outline_word()
+  rectum_meeting_outline_markdown_file <- create_rectum_meeting_outline_markdown()
   list(
     excel_file = excel_file,
     word_file = word_file,
@@ -1202,7 +1362,11 @@ main_generate_clinical_tables <- function() {
     vagina_meeting_outline_word_file = vagina_meeting_outline_word_file,
     vagina_meeting_outline_markdown_file = vagina_meeting_outline_markdown_file,
     department_meeting_outline_word_file = department_meeting_outline_word_file,
-    department_meeting_outline_markdown_file = department_meeting_outline_markdown_file
+    department_meeting_outline_markdown_file = department_meeting_outline_markdown_file,
+    rectum_briefing_word_file = rectum_briefing_word_file,
+    rectum_briefing_markdown_file = rectum_briefing_markdown_file,
+    rectum_meeting_outline_word_file = rectum_meeting_outline_word_file,
+    rectum_meeting_outline_markdown_file = rectum_meeting_outline_markdown_file
   )
 }
 
