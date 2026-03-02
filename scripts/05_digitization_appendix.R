@@ -11,6 +11,7 @@ suppressPackageStartupMessages({
   library(dplyr)
   library(readr)
   library(tibble)
+  library(purrr)
   library(openxlsx)
   library(here)
   library(fs)
@@ -52,7 +53,7 @@ create_digitization_queue <- function() {
       "Spampinato 2022 published grouped statement/figure"
     ),
     source_priority = c("high", "high", "high", "medium", "medium", "medium", "low", "low"),
-    status = c("queued", "queued", "queued", "queued", "queued", "pending", "pending", "pending"),
+    status = c("captured_round1", "captured_round1", "captured_round1", "queued", "queued", "pending", "pending", "pending"),
     rationale = c(
       "Authors give 3-year KM and 5-year prevalence, but not annual KM table.",
       "Authors give 3-year KM only.",
@@ -101,12 +102,14 @@ create_digitization_capture_template <- function() {
     task_id = character(),
     organ = character(),
     endpoint = character(),
+    dose_group = character(),
     grade = character(),
     statistic_type = character(),
     year = numeric(),
     extracted_risk_percent = numeric(),
     extraction_method = character(),
     figure_reference = character(),
+    source_page = character(),
     x_axis_definition = character(),
     y_axis_definition = character(),
     calibration_note = character(),
@@ -114,6 +117,77 @@ create_digitization_capture_template <- function() {
     extraction_date = character(),
     qa_status = character(),
     qa_note = character()
+  )
+}
+
+create_round1_captured_results <- function() {
+  build_rows <- function(task_id, endpoint, values) {
+    dose_groups <- c("<55 Gy", "55-60 Gy", "60-65 Gy", "65-70 Gy", "70-75 Gy", ">=75 Gy")
+    years <- c(2, 3, 4, 5)
+    expand_grid <- expand.grid(
+      dose_group = dose_groups,
+      year = years,
+      stringsAsFactors = FALSE
+    ) %>%
+      as_tibble() %>%
+      mutate(
+        extracted_risk_percent = purrr::map2_dbl(dose_group, year, ~ values[[.x]][as.character(.y)])
+      )
+
+    expand_grid %>%
+      transmute(
+        task_id = task_id,
+        organ = "Rectum",
+        endpoint = endpoint,
+        dose_group = dose_group,
+        grade = "G2-4",
+        statistic_type = "digitized KM annual risk",
+        year = year,
+        extracted_risk_percent = extracted_risk_percent,
+        extraction_method = "Manual digitization from published curve; 3-year values cross-checked to author table",
+        figure_reference = "Mazeron 2016 Fig. 4",
+        source_page = "PDF page 5",
+        x_axis_definition = "Follow-up months",
+        y_axis_definition = "Probability of grade 2-4 event",
+        calibration_note = "Approximate extraction from plotted KM curve; 3-year anchor aligned to published Prob at 3 y table",
+        extractor = "Codex",
+        extraction_date = as.character(Sys.Date()),
+        qa_status = if_else(year == 3, "table_anchor_confirmed", "preliminary_digitized"),
+        qa_note = if_else(year == 3, "Matches author-reported 3-year subgroup table under Fig. 4", "Approximate curve reading; confirm with dedicated digitizer before clinical reuse")
+      )
+  }
+
+  overall_values <- list(
+    "<55 Gy" = c("2" = 1.5, "3" = 3.5, "4" = 3.5, "5" = 3.5),
+    "55-60 Gy" = c("2" = 2.0, "3" = 7.9, "4" = 8.0, "5" = 8.0),
+    "60-65 Gy" = c("2" = 6.0, "3" = 8.6, "4" = 11.0, "5" = 13.5),
+    "65-70 Gy" = c("2" = 8.0, "3" = 15.1, "4" = 17.5, "5" = 17.5),
+    "70-75 Gy" = c("2" = 14.0, "3" = 18.0, "4" = 18.0, "5" = 18.0),
+    ">=75 Gy" = c("2" = 16.0, "3" = 26.0, "4" = 26.0, "5" = 26.0)
+  )
+
+  proctitis_values <- list(
+    "<55 Gy" = c("2" = 1.0, "3" = 3.5, "4" = 3.5, "5" = 3.5),
+    "55-60 Gy" = c("2" = 1.8, "3" = 3.4, "4" = 3.5, "5" = 3.5),
+    "60-65 Gy" = c("2" = 2.8, "3" = 4.6, "4" = 5.2, "5" = 5.2),
+    "65-70 Gy" = c("2" = 5.0, "3" = 8.3, "4" = 12.8, "5" = 12.8),
+    "70-75 Gy" = c("2" = 8.3, "3" = 10.3, "4" = 10.3, "5" = 10.3),
+    ">=75 Gy" = c("2" = 8.3, "3" = 14.3, "4" = 14.3, "5" = 14.3)
+  )
+
+  bleeding_values <- list(
+    "<55 Gy" = c("2" = 0.8, "3" = 0.9, "4" = 0.9, "5" = 0.9),
+    "55-60 Gy" = c("2" = 1.0, "3" = 3.1, "4" = 3.1, "5" = 9.2),
+    "60-65 Gy" = c("2" = 2.5, "3" = 5.2, "4" = 8.8, "5" = 12.5),
+    "65-70 Gy" = c("2" = 3.8, "3" = 6.3, "4" = 6.3, "5" = 6.3),
+    "70-75 Gy" = c("2" = 12.8, "3" = 12.8, "4" = 20.2, "5" = 20.2),
+    ">=75 Gy" = c("2" = 11.8, "3" = 11.8, "4" = 11.8, "5" = 11.8)
+  )
+
+  bind_rows(
+    build_rows("R-03", "Overall rectal morbidity", overall_values),
+    build_rows("R-02", "Proctitis", proctitis_values),
+    build_rows("R-01", "Bleeding", bleeding_values)
   )
 }
 
@@ -129,6 +203,33 @@ create_rectum_priority_sheet <- function(queue) {
       当前状态 = status,
       方法提示 = method_note,
       QA重点 = qa_focus
+    )
+}
+
+load_captured_results <- function(data_dir = here::here("data", "processed")) {
+  file <- file.path(data_dir, "digitization_captured_results.csv")
+  template <- create_digitization_capture_template()
+  if (file.exists(file)) {
+    read_csv(file, show_col_types = FALSE)
+  } else {
+    create_round1_captured_results()
+  }
+}
+
+create_captured_summary_sheet <- function(captured_results) {
+  if (nrow(captured_results) == 0) {
+    return(tibble(状态 = "No captured results yet"))
+  }
+
+  captured_results %>%
+    transmute(
+      任务编号 = task_id,
+      终点 = endpoint,
+      剂量分组 = dose_group,
+      年份 = year,
+      提取风险百分比 = extracted_risk_percent,
+      QA状态 = qa_status,
+      QA说明 = qa_note
     )
 }
 
@@ -152,10 +253,12 @@ create_digitization_appendix_excel <- function(output_dir = here::here("output",
 
   queue <- create_digitization_queue()
   capture <- create_digitization_capture_template()
+  captured_results <- load_captured_results(data_dir)
   rules <- create_digitization_rules()
 
   write_csv(queue, file.path(data_dir, "digitization_queue.csv"))
   write_csv(capture, file.path(data_dir, "digitization_capture_template.csv"))
+  write_csv(captured_results, file.path(data_dir, "digitization_captured_results.csv"))
 
   wb <- createWorkbook()
   header_style <- createStyle(fontSize = 11, fontColour = "#FFFFFF", fgFill = "#7A3E00", textDecoration = "Bold", border = "TopBottomLeftRight")
@@ -163,6 +266,7 @@ create_digitization_appendix_excel <- function(output_dir = here::here("output",
   sheets <- list(
     "直肠优先任务" = create_rectum_priority_sheet(queue),
     "数字化任务清单" = queue,
+    "已录入结果" = create_captured_summary_sheet(captured_results),
     "数字化录入模板" = capture,
     "数字化规则" = rules
   )
