@@ -2,7 +2,7 @@
 
 ## 项目概述
 
-本项目用于整理 EMBRACE 研究中四个关键器官的晚期毒性剂量-效应证据，并生成适合科室 SOP 使用的主表与附录。
+本项目用于整理 EMBRACE 研究中四个关键器官的晚期毒性剂量-效应证据，并生成适合科室 SOP 使用的主表、正文草案和数字化附录。
 
 当前工作分为两个版本层级：
 - `v0.0.1`：原始项目快照，保留旧版脚本和旧版输出
@@ -14,12 +14,14 @@
 - 不把 `KM/actuarial`、`prevalence`、作者模型值、情景预测值混成同一类年度风险
 - 缺失的年度数值不做项目内插，不伪造“完整 2-5 年表”
 - 需要曲线数字化的数据进入独立附录，不进入当前主表
+- 旧版图表和旧版 HTML/CSV 输出统一归档到 `output/legacy/`
 
 ## 当前文件角色
 
 - `scripts/01_data_import.R`: 作者明示证据结构化导入
-- `scripts/03_clinical_tables.R`: SOP 主表生成
+- `scripts/03_clinical_tables.R`: SOP 主表、Word 草案、Markdown 正文草案生成
 - `scripts/05_digitization_appendix.R`: 数字化附录模板生成
+- `scripts/06_archive_legacy_outputs.R`: 旧版输出归档
 - `scripts/02_table_cleanup.R`: legacy，已停用
 - `scripts/04_visualization.R`: legacy，已停用
 
@@ -37,20 +39,12 @@
 | 文件 | 用途 |
 |------|------|
 | `output/tables/EMBRACE_Clinical_Standard_Tables.xlsx` | SOP 主工作簿 |
-| `output/tables/EMBRACE_Clinical_Standard_Guideline.docx` | Word 版 SOP 草案 |
+| `output/tables/EMBRACE_Clinical_Standard_Guideline.docx` | Word 版科室规范草案 |
+| `output/tables/EMBRACE_SOP_Core_Text.md` | Markdown 正文草案 |
 | `output/tables/EMBRACE_Digitization_Appendix.xlsx` | 曲线数字化附录模板 |
 | `data/processed/embrace_all_data.rds` | 结构化证据数据 |
 | `data/processed/digitization_queue.csv` | 数字化任务清单 |
-
-Excel 主工作簿包含：
-- 封面
-- SOP 主表摘要
-- 证据分层规则
-- 四个器官的作者明示表
-- 终点定义
-- 证据缺口
-- 数字化任务摘要
-- 文献信息
+| `output/legacy/` | 旧版输出归档目录 |
 
 ## 使用方法
 
@@ -68,7 +62,7 @@ imported_data <- main_import_all()
 save_imported_data(imported_data)
 ```
 
-### 仅生成 SOP 表格
+### 仅生成 SOP 表格与正文草案
 
 ```r
 source("scripts/03_clinical_tables.R")
@@ -80,6 +74,13 @@ main_generate_clinical_tables()
 ```r
 source("scripts/05_digitization_appendix.R")
 main_build_digitization_appendix()
+```
+
+### 仅归档旧版输出
+
+```r
+source("scripts/06_archive_legacy_outputs.R")
+archive_legacy_outputs()
 ```
 
 ## 工具函数

@@ -259,6 +259,45 @@ create_clinical_standard_excel <- function(output_dir = here::here("output", "ta
   out
 }
 
+create_sop_core_markdown <- function(output_dir = here::here("output", "tables")) {
+  fs::dir_create(output_dir, recurse = TRUE)
+  summary_df <- make_sop_summary_sheet()
+  gaps_df <- make_gap_sheet()
+
+  lines <- c(
+    "# EMBRACE 宫颈放疗 OAR 晚期毒性科室规范草案",
+    "",
+    paste0("生成时间: ", Sys.time()),
+    "",
+    "## 一、适用范围",
+    "本文件用于宫颈癌放疗中 EMBRACE 相关 OAR 晚期毒性证据整理，供科室 SOP 起草与审核使用。",
+    "",
+    "## 二、使用原则",
+    "1. 主表仅采用作者明示值。",
+    "2. 观察值、作者模型值、情景预测值与数字化数据不得混写。",
+    "3. 缺失的年度风险不得由项目组自行插值补齐。",
+    "",
+    "## 三、主约束摘要"
+  )
+
+  for (i in seq_len(nrow(summary_df))) {
+    row <- summary_df[i, ]
+    lines <- c(lines, paste0("- ", row$器官, " | ", row$类型, " | ", row$建议或情景, " | ", row$终点, " | ", row$主数字))
+  }
+
+  lines <- c(lines, "", "## 四、当前证据缺口")
+  for (i in seq_len(nrow(gaps_df))) {
+    row <- gaps_df[i, ]
+    lines <- c(lines, paste0("- ", row$器官, ": ", row$缺口, " 处理原则: ", row$SOP处理原则))
+  }
+
+  lines <- c(lines, "", "## 五、后续工作", "1. 对需补齐的端点执行曲线数字化。", "2. 数字化结果仅进入附录，不直接覆盖主表。", "3. 经科室审核后再形成最终中文版 SOP 条文。", "")
+
+  out <- file.path(output_dir, "EMBRACE_SOP_Core_Text.md")
+  writeLines(lines, out, useBytes = TRUE)
+  out
+}
+
 create_clinical_standard_word <- function(output_dir = here::here("output", "tables")) {
   if (!has_officer) {
     return(NULL)
@@ -269,11 +308,10 @@ create_clinical_standard_word <- function(output_dir = here::here("output", "tab
   out <- file.path(output_dir, "EMBRACE_Clinical_Standard_Guideline.docx")
 
   doc <- officer$read_docx()
-  doc <- officer$body_add_par(doc, "EMBRACE OAR Toxicity SOP Draft", style = "heading 1")
-  doc <- officer$body_add_par(doc, "Version: v0.0.2", style = "Normal")
-  doc <- officer$body_add_par(doc, paste("Generated:", Sys.time()), style = "Normal")
-  doc <- officer$body_add_par(doc, "Purpose: department SOP drafting based on author-reported EMBRACE evidence.", style = "Normal")
-  doc <- officer$body_add_par(doc, "Core rule: do not mix observed KM/actuarial values, prevalence values, author model anchors and scenario predictions in one annual-risk table.", style = "Normal")
+  doc <- officer$body_add_par(doc, "EMBRACE 宫颈放疗 OAR 晚期毒性科室规范草案", style = "heading 1")
+  doc <- officer$body_add_par(doc, "版本：v0.0.2", style = "Normal")
+  doc <- officer$body_add_par(doc, paste("生成时间：", Sys.time()), style = "Normal")
+  doc <- officer$body_add_par(doc, "状态：工作草案", style = "Normal")
 
   add_paragraph_block <- function(doc, title, lines) {
     doc <- officer$body_add_par(doc, title, style = "heading 2")
@@ -292,25 +330,32 @@ create_clinical_standard_word <- function(output_dir = here::here("output", "tab
     doc
   }
 
-  doc <- add_paragraph_block(doc, "Document scope", c(
-    "This draft is intended for clinical SOP preparation.",
-    "Only author-reported EMBRACE values are allowed in the main recommendation tables.",
-    "Digitized values, if later produced, must stay in an appendix until reviewed."
+  doc <- add_paragraph_block(doc, "一、适用范围", c(
+    "本草案用于宫颈癌放疗中 EMBRACE 相关 OAR 晚期毒性证据整理。",
+    "现阶段目的为支撑科室 SOP 起草，不替代最终审核版制度文件。"
   ))
 
-  doc <- add_table_block(doc, "SOP summary", "Main constraints and anchor values for direct departmental review.", make_sop_summary_sheet())
-  doc <- add_table_block(doc, "Evidence rules", "Definitions for the evidence-layer labels used throughout the workbook.", make_evidence_rules_sheet())
-  doc <- add_table_block(doc, "Rectum", "Author-reported rectal evidence only.", make_authoritative_sheet(data$by_organ$rectum))
-  doc <- add_table_block(doc, "Bladder", "Author-reported bladder evidence only.", make_authoritative_sheet(data$by_organ$bladder))
-  doc <- add_table_block(doc, "Vagina", "Author-reported vaginal evidence only.", make_authoritative_sheet(data$by_organ$vagina))
-  doc <- add_table_block(doc, "GI", "Author-reported GI scenario and selected grouped statements only.", make_authoritative_sheet(data$by_organ$gi))
-  doc <- add_table_block(doc, "Evidence gaps", "Where the published papers do not provide complete annual tabulations.", make_gap_sheet())
+  doc <- add_paragraph_block(doc, "二、证据使用原则", c(
+    "1. SOP 主表仅采用作者明示值。",
+    "2. 不将观察值、作者模型值、情景预测值与项目数字化值混写为同一风险口径。",
+    "3. 当文献未提供逐年表格时，不自行构造完整年度风险表。",
+    "4. 曲线数字化结果仅进入附录，待复核后使用。"
+  ))
+
+  doc <- add_table_block(doc, "三、主约束摘要", "供科室讨论时快速查看的主锚点。", make_sop_summary_sheet())
+  doc <- add_table_block(doc, "四、证据分层规则", "定义本工作簿中 author_observed / author_model / author_scenario 等标签。", make_evidence_rules_sheet())
+  doc <- add_table_block(doc, "五、直肠", "仅含作者明示证据。", make_authoritative_sheet(data$by_organ$rectum))
+  doc <- add_table_block(doc, "六、膀胱", "仅含作者明示证据。", make_authoritative_sheet(data$by_organ$bladder))
+  doc <- add_table_block(doc, "七、阴道", "仅含作者明示证据。", make_authoritative_sheet(data$by_organ$vagina))
+  doc <- add_table_block(doc, "八、胃肠道", "仅含作者明示情景预测和正文中明示的分层陈述。", make_authoritative_sheet(data$by_organ$gi))
+  doc <- add_table_block(doc, "九、终点定义", "当前仅保留本文献中直接可用的阴道狭窄分级定义。", make_endpoint_definition_sheet())
+  doc <- add_table_block(doc, "十、证据缺口", "以下内容不建议直接写入主表。", make_gap_sheet())
 
   if (nrow(data$digitization_queue) > 0) {
-    doc <- add_table_block(doc, "Digitization appendix queue", "Tasks reserved for secondary extraction from published figures.", make_digitization_summary_sheet(data$digitization_queue))
+    doc <- add_table_block(doc, "十一、数字化附录任务", "供后续补齐曲线数据时使用。", make_digitization_summary_sheet(data$digitization_queue))
   }
 
-  doc <- add_table_block(doc, "Reference metadata", NULL, data$literature)
+  doc <- add_table_block(doc, "十二、参考文献信息", NULL, data$literature)
 
   print(doc, target = out)
   out
@@ -319,7 +364,8 @@ create_clinical_standard_word <- function(output_dir = here::here("output", "tab
 main_generate_clinical_tables <- function() {
   excel_file <- create_clinical_standard_excel()
   word_file <- create_clinical_standard_word()
-  list(excel_file = excel_file, word_file = word_file)
+  markdown_file <- create_sop_core_markdown()
+  list(excel_file = excel_file, word_file = word_file, markdown_file = markdown_file)
 }
 
 if (!interactive()) {

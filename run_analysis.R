@@ -52,6 +52,11 @@ if (!is.null(results$word_file) && file.exists(results$word_file)) {
   cat(sprintf("[Word]  %s (%.1f KB)\n", results$word_file, info$size / 1024))
 }
 
+if (!is.null(results$markdown_file) && file.exists(results$markdown_file)) {
+  info <- file.info(results$markdown_file)
+  cat(sprintf("[Markdown] %s (%.1f KB)\n", results$markdown_file, info$size / 1024))
+}
+
 if (!is.null(digitization_file) && file.exists(digitization_file)) {
   info <- file.info(digitization_file)
   cat(sprintf("[Appendix] %s (%.1f KB)\n", digitization_file, info$size / 1024))
@@ -61,4 +66,4 @@ cat("\nCore rules for v0.0.2:\n")
 cat("- SOP main table uses author-reported values only\n")
 cat("- KM, prevalence, author model and scenario prediction are separated\n")
 cat("- Digitization tasks are queued separately in the appendix\n")
-cat("- Legacy visualization outputs are not refreshed by this script\n\n")
+cat("- Legacy visualization outputs are archived and not refreshed\n\n")

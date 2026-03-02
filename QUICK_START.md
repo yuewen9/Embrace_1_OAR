@@ -6,6 +6,7 @@
 - 只使用作者明示值
 - 分开呈现观察值、作者模型值和情景预测值
 - 建立独立的数字化附录任务队列
+- 将旧版输出归档出主目录
 - 不再提供项目自拟风险预测
 
 ## 一键运行
@@ -17,6 +18,7 @@ source("run_analysis.R")
 生成结果：
 - `output/tables/EMBRACE_Clinical_Standard_Tables.xlsx`
 - `output/tables/EMBRACE_Clinical_Standard_Guideline.docx`
+- `output/tables/EMBRACE_SOP_Core_Text.md`
 - `output/tables/EMBRACE_Digitization_Appendix.xlsx`
 
 ## 常用函数
@@ -53,7 +55,9 @@ evaluate_planned_dose("Vagina", 65, "RV-RP")
 - `scripts/02_table_cleanup.R`
 - `scripts/04_visualization.R`
 
-原因：旧版逻辑混合了不同证据层。
+旧版输出已归档到：
+- `output/legacy/tables/`
+- `output/legacy/figures/`
 
 ## 不再推荐的旧用法
 
