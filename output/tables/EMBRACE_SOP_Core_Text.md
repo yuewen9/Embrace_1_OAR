@@ -46,12 +46,12 @@
 当膀胱 D2cm3 升至 80 Gy 时，4 年膀胱炎 G>=2 风险升至 13%；超过该范围后需按终点分别审查出血、瘘和 PRO。
 
 3. 阴道
-RV-RP 不高于 65 Gy 可作为 planning aim；依据 Kirchheiner 2016，作者模型在该点对应 2 年阴道狭窄 G>=2 风险 20%，全队列 2 年 actuarial estimate 为 21%。
+RV-RP 不高于 65 Gy 可作为 planning aim；建议注明 RV-RP 为 recto-vaginal reference point，源于参考点报告体系。依据 Kirchheiner 2016，作者模型在该点对应 2 年阴道狭窄 G>=2 风险 20%，全队列 2 年 actuarial estimate 为 21%。
 
 4. 胃肠道
 胃肠道部分不宜写成单一 hard constraint，应保留为情景预测管理方式。
-对 low intensity 情景，可引用 5 年 pooled G>=3 风险 1.6% 与 pooled G>=2 风险 17.3%。
-对 high intensity 情景，可引用 5 年 pooled G>=3 风险 10.1% 与 pooled G>=2 风险 28.0%。
+对 low intensity 情景，可引用 5 年 pooled G>=3 风险 1.6% 与 pooled G>=2 风险 17.3%；并建议同时注明示例条件为 EBRT 45 Gy、Rectum D2cm3 60 Gy、Bowel D2cm3 50 Gy。
+对 high intensity 情景，可引用 5 年 pooled G>=3 风险 10.1% 与 pooled G>=2 风险 28.0%；并建议同时注明示例条件为 EBRT 50 Gy、Rectum D2cm3 70 Gy、Bowel D2cm3 70 Gy。
 
 ## 八、计划审核流程
 1. 首次形成计划后，应先核对靶区覆盖和四器官主约束摘要，再进入病例讨论。
@@ -61,7 +61,7 @@ RV-RP 不高于 65 Gy 可作为 planning aim；依据 Kirchheiner 2016，作者�
 ## 九、例外情形记录要求
 1. 如因肿瘤侵犯范围、退缩不足、解剖变异或既往治疗因素导致常规目标难以满足，应在计划审核单中单列说明。
 2. 例外记录至少包含受影响器官、对应剂量指标、未满足原因、替代控制措施和审核结论。
-3. 对 GI 情景风险的采用，应写明所引用的是作者情景预测，而非单一剂量阈值。
+3. 对 GI 情景风险的采用，应写明所引用的是作者情景预测，而非单一剂量阈值，并注明 low/high intensity 的组成条件。
 
 ## 十、随访与复盘要求
 1. 随访记录应尽量区分 physician-assessed 与 patient-reported 终点，避免不同口径混记。
@@ -179,4 +179,3 @@ RV-RP 不高于 65 Gy 可作为 planning aim；依据 Kirchheiner 2016，作者�
 1. 先由物理师与放疗医师共同确认主条款摘要是否符合本中心计划习惯。
 2. 再决定是否启动 Rectum、Vagina 等曲线数字化补充工作。
 3. 经科室审核后，再形成最终中文版 SOP 条文与签发版文档。
-

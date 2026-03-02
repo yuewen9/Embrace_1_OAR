@@ -157,6 +157,34 @@ create_round1_captured_results <- function() {
       )
   }
 
+  build_whole_cohort_rows <- function(task_id, endpoint, grade, values, source_page = "PDF page 4") {
+    tibble(
+      task_id = task_id,
+      organ = "Rectum",
+      endpoint = endpoint,
+      dose_group = "Whole cohort",
+      grade = grade,
+      statistic_type = "digitized whole-cohort actuarial trend",
+      year = c(2, 3, 4, 5),
+      extracted_risk_percent = values,
+      extraction_method = "Manual digitization from published whole-cohort curve; 3-year values cross-checked to author text/table",
+      figure_reference = "Mazeron 2016 Fig. 2C",
+      source_page = source_page,
+      x_axis_definition = "Follow-up months",
+      y_axis_definition = "Cumulative actuarial incidence",
+      calibration_note = "Approximate extraction from whole-cohort curve; keep appendix-only and do not convert into dose-grouped result",
+      extractor = "Codex",
+      extraction_date = as.character(Sys.Date()),
+      qa_status = c("preliminary_digitized", "table_anchor_confirmed", "preliminary_digitized", "preliminary_digitized"),
+      qa_note = c(
+        "Approximate curve reading; confirm with dedicated digitizer before clinical reuse",
+        "3-year value cross-checked to author-reported actuarial estimate",
+        "Approximate curve reading; confirm with dedicated digitizer before clinical reuse",
+        "Approximate curve reading; confirm with dedicated digitizer before clinical reuse"
+      )
+    )
+  }
+
   overall_values <- list(
     "<55 Gy" = c("2" = 1.5, "3" = 3.5, "4" = 3.5, "5" = 3.5),
     "55-60 Gy" = c("2" = 2.0, "3" = 7.9, "4" = 8.0, "5" = 8.0),
@@ -193,11 +221,16 @@ create_round1_captured_results <- function() {
     ">=75 Gy" = c("2" = 7.8, "3" = 12.5, "4" = 12.5, "5" = 12.5)
   )
 
+  stenosis_g14_values <- c(1.2, 1.7, 1.7, 1.7)
+  stenosis_g24_values <- c(0.6, 0.9, 0.9, 0.9)
+
   bind_rows(
     build_rows("R-03", "Overall rectal morbidity", overall_values),
     build_rows("R-02", "Proctitis", proctitis_values),
     build_rows("R-01", "Bleeding", bleeding_values),
-    build_rows("R-04", "Fistula", fistula_values)
+    build_rows("R-04", "Fistula", fistula_values),
+    build_whole_cohort_rows("R-05", "Stenosis (whole cohort)", "G1-4", stenosis_g14_values),
+    build_whole_cohort_rows("R-05", "Stenosis (whole cohort)", "G2-4", stenosis_g24_values)
   )
 }
 
@@ -251,6 +284,23 @@ create_captured_summary_sheet <- function(captured_results) {
     )
 }
 
+create_rectum_appendix_table <- function(captured_results) {
+  captured_results %>%
+    filter(organ == "Rectum") %>%
+    transmute(
+      任务编号 = task_id,
+      终点 = endpoint,
+      分级 = grade,
+      剂量分组 = dose_group,
+      年份 = paste0(year, "y"),
+      提取风险百分比 = extracted_risk_percent,
+      统计口径 = statistic_type,
+      图表来源 = figure_reference,
+      QA状态 = qa_status,
+      QA说明 = qa_note
+    )
+}
+
 create_digitization_rules <- function() {
   tibble(
     rule = c(
@@ -298,6 +348,16 @@ create_digitization_appendix_excel <- function(output_dir = here::here("output",
 
   out <- file.path(output_dir, "EMBRACE_Digitization_Appendix.xlsx")
   saveWorkbook(wb, out, overwrite = TRUE)
+
+  rectum_out <- file.path(output_dir, "EMBRACE_Rectum_Digitization_Appendix.xlsx")
+  rectum_wb <- createWorkbook()
+  rectum_sheet <- create_rectum_appendix_table(captured_results)
+  addWorksheet(rectum_wb, "Rectum_2to5y")
+  writeData(rectum_wb, "Rectum_2to5y", rectum_sheet, headerStyle = header_style)
+  setColWidths(rectum_wb, "Rectum_2to5y", cols = 1:ncol(rectum_sheet), widths = "auto")
+  freezePane(rectum_wb, "Rectum_2to5y", firstActiveRow = 2)
+  saveWorkbook(rectum_wb, rectum_out, overwrite = TRUE)
+
   out
 }
 

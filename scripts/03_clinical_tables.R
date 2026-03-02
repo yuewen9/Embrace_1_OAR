@@ -395,8 +395,8 @@ create_sop_simplified_markdown <- function(output_dir = here::here("output", "ta
     "## 三、审核要点",
     "1. 直肠 D2cm3 达到或超过 75 Gy 时，原则上不建议作为常规计划目标。",
     "2. 膀胱 D2cm3 可先以 75 Gy 作为参考起点；达到 80 Gy 或以上时建议单独审查。",
-    "3. RV-RP 不高于 65 Gy 可作为 planning aim，不宜写成绝对禁止线。",
-    "4. GI 部分采用情景化风险提示，不建议简化成单一硬阈值。",
+    "3. RV-RP 不高于 65 Gy 可作为 planning aim；建议注明其为 recto-vaginal reference point，源于参考点报告体系，不宜等同于现代体积参数。",
+    "4. GI 部分采用情景化风险提示，不建议简化成单一硬阈值；引用 low/high intensity 时应同时交代对应的 EBRT 与 OAR 组合条件。",
     "",
     "## 四、记录要点",
     "1. 审核时至少记录病例编号、关键剂量指标、未满足项、取舍依据和审核结论。",
@@ -491,12 +491,12 @@ create_sop_core_markdown <- function(output_dir = here::here("output", "tables")
     "当膀胱 D2cm3 升至 80 Gy 时，4 年膀胱炎 G>=2 风险升至 13%；超过该范围后需按终点分别审查出血、瘘和 PRO。",
     "",
     "3. 阴道",
-    "RV-RP 不高于 65 Gy 可作为 planning aim；依据 Kirchheiner 2016，作者模型在该点对应 2 年阴道狭窄 G>=2 风险 20%，全队列 2 年 actuarial estimate 为 21%。",
+    "RV-RP 不高于 65 Gy 可作为 planning aim；建议注明 RV-RP 为 recto-vaginal reference point，源于参考点报告体系。依据 Kirchheiner 2016，作者模型在该点对应 2 年阴道狭窄 G>=2 风险 20%，全队列 2 年 actuarial estimate 为 21%。",
     "",
     "4. 胃肠道",
     "胃肠道部分不宜写成单一 hard constraint，应保留为情景预测管理方式。",
-    "对 low intensity 情景，可引用 5 年 pooled G>=3 风险 1.6% 与 pooled G>=2 风险 17.3%。",
-    "对 high intensity 情景，可引用 5 年 pooled G>=3 风险 10.1% 与 pooled G>=2 风险 28.0%。",
+    "对 low intensity 情景，可引用 5 年 pooled G>=3 风险 1.6% 与 pooled G>=2 风险 17.3%；并建议同时注明示例条件为 EBRT 45 Gy、Rectum D2cm3 60 Gy、Bowel D2cm3 50 Gy。",
+    "对 high intensity 情景，可引用 5 年 pooled G>=3 风险 10.1% 与 pooled G>=2 风险 28.0%；并建议同时注明示例条件为 EBRT 50 Gy、Rectum D2cm3 70 Gy、Bowel D2cm3 70 Gy。",
     "",
     "## 八、计划审核流程",
     "1. 首次形成计划后，应先核对靶区覆盖和四器官主约束摘要，再进入病例讨论。",
@@ -506,7 +506,7 @@ create_sop_core_markdown <- function(output_dir = here::here("output", "tables")
     "## 九、例外情形记录要求",
     "1. 如因肿瘤侵犯范围、退缩不足、解剖变异或既往治疗因素导致常规目标难以满足，应在计划审核单中单列说明。",
     "2. 例外记录至少包含受影响器官、对应剂量指标、未满足原因、替代控制措施和审核结论。",
-    "3. 对 GI 情景风险的采用，应写明所引用的是作者情景预测，而非单一剂量阈值。",
+    "3. 对 GI 情景风险的采用，应写明所引用的是作者情景预测，而非单一剂量阈值，并注明 low/high intensity 的组成条件。",
     "",
     "## 十、随访与复盘要求",
     "1. 随访记录应尽量区分 physician-assessed 与 patient-reported 终点，避免不同口径混记。",
@@ -614,8 +614,8 @@ create_clinical_standard_word <- function(output_dir = here::here("output", "tab
     "1. 直肠 D2cm3 达到或超过 75 Gy 时，原则上不建议作为常规计划目标；如确因肿瘤控制需要接近或超过该范围，应在计划讨论中记录原因。",
     "2. 直肠 D2cm3 低于 65 Gy 可作为优选计划方向，但仍应结合靶区覆盖、肿瘤退缩情况和其他 OAR 约束综合判断。",
     "3. 膀胱 D2cm3 可先以 75 Gy 作为参考起点；当剂量升至 80 Gy 或以上时，建议单独审查膀胱炎、出血和 PRO 风险。",
-    "4. RV-RP 不高于 65 Gy 可作为 planning aim，不宜直接写成绝对禁止线。",
-    "5. 胃肠道部分建议采用情景化风险提示，不建议简单表述为单一 hard constraint。"
+    "4. RV-RP 不高于 65 Gy 可作为 planning aim，不宜直接写成绝对禁止线；建议同步注明其为 recto-vaginal reference point，源于参考点报告体系。",
+    "5. 胃肠道部分建议采用情景化风险提示，不建议简单表述为单一 hard constraint；引用 low/high intensity 时应同时交代对应的 EBRT 与 OAR 组合条件。"
   ))
   doc <- add_paragraph_block(doc, "七、计划审核流程", c(
     "1. 首次形成计划后，应先核对靶区覆盖和四器官主约束摘要，再进入病例讨论。",
@@ -625,7 +625,7 @@ create_clinical_standard_word <- function(output_dir = here::here("output", "tab
   doc <- add_paragraph_block(doc, "八、例外情形记录要求", c(
     "1. 如因肿瘤侵犯范围、退缩不足、解剖变异或既往治疗因素导致常规目标难以满足，应在计划审核单中单列说明。",
     "2. 例外记录至少包含受影响器官、对应剂量指标、未满足原因、替代控制措施和审核结论。",
-    "3. 对 GI 情景风险的采用，应写明所引用的是作者情景预测，而非单一剂量阈值。"
+    "3. 对 GI 情景风险的采用，应写明所引用的是作者情景预测，而非单一剂量阈值，并注明 low/high intensity 的组成条件。"
   ))
   doc <- add_paragraph_block(doc, "九、随访与复盘要求", c(
     "1. 随访记录应尽量区分 physician-assessed 与 patient-reported 终点，避免不同口径混记。",
@@ -696,8 +696,8 @@ create_clinical_standard_word_simplified <- function(output_dir = here::here("ou
   for (line in c(
     "1. 直肠 D2cm3 达到或超过 75 Gy 时，原则上不建议作为常规计划目标。",
     "2. 膀胱 D2cm3 可先以 75 Gy 作为参考起点；达到 80 Gy 或以上时建议单独审查。",
-    "3. RV-RP 不高于 65 Gy 可作为 planning aim，不宜写成绝对禁止线。",
-    "4. GI 部分采用情景化风险提示，不建议简化成单一硬阈值。"
+    "3. RV-RP 不高于 65 Gy 可作为 planning aim；建议注明其为 recto-vaginal reference point，源于参考点报告体系，不宜等同于现代体积参数。",
+    "4. GI 部分采用情景化风险提示，不建议简化成单一硬阈值；引用 low/high intensity 时应同时交代对应的 EBRT 与 OAR 组合条件。"
   )) {
     doc <- officer$body_add_par(doc, line, style = "Normal")
   }
