@@ -51,6 +51,7 @@
 补充说明：
 - `EMBRACE_Clinical_Standard_Tables.xlsx` 现包含 `职责分工`、`计划审核记录模板` 和 `计划审核记录单_打印版`
 - `EMBRACE_Digitization_Appendix.xlsx` 现包含 `直肠优先任务`，优先用于 Rectum 2-5 年曲线数字化
+- `EMBRACE_GI_Specific_vs_Pooled_Definition.md` / `.docx` 用于单独解释 GI 中 `specific toxicity risk` 与 `pooled toxicity risk` 的区别
 
 ## 使用方法
 
@@ -109,6 +110,13 @@ format_ivyspring_citation("Bladder")
 - Bladder：作者明示的主量化点为 4 年 actuarial / PRO
 - Vagina：作者明示的主量化点为 2 年 actuarial 和模型点
 - GI：作者明示的主量化点为 5 年情景预测表及少量正文分层陈述
+
+## GI 术语边界
+
+- `specific toxicity risk`：作者针对单一终点分别报告的风险，如 `diarrhea`、`proctitis`、`bleeding`、`flatulence`
+- `pooled toxicity risk`：作者定义的 `pooled/composite endpoint`，如 `pooled G>=2`、`pooled G>=3`
+- `pooled` 不等于各单项终点风险的算术和
+- 引用 `low/high intensity` 时，需同时带出 `EBRT + Rectum D2cm3 + Bowel D2cm3` 的组成条件
 
 ## 版本记录
 

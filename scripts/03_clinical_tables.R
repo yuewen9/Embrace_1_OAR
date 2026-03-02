@@ -224,6 +224,7 @@ make_term_sheet <- function() {
       "RV-RP",
       "GI low intensity",
       "GI high intensity",
+      "GI specific toxicity risk",
       "GI pooled G>=2",
       "GI pooled G>=3",
       "GI very high intensity / LN positive",
@@ -233,6 +234,7 @@ make_term_sheet <- function() {
       "Recto-vaginal reference point，源于参考点报告体系。在本文献引用中保留其原始定义与可比性，不宜直接等同于现代体积参数。",
       "作者情景预测中的低强度示例条件：EBRT 45 Gy，Rectum D2cm3 60 Gy，Bowel D2cm3 50 Gy。",
       "作者情景预测中的高强度示例条件：EBRT 50 Gy，Rectum D2cm3 70 Gy，Bowel D2cm3 70 Gy。",
+      "作者报告的单一终点风险，针对某一个明确症状或终点分别报告，如 diarrhea、proctitis、bleeding、flatulence。在 GI 文献中应与 pooled/composite 终点区分阅读。",
       "作者报告的 pooled/composite GI 终点，反映 G>=2 下消化道相关毒性的总体风险，不等于单项症状风险的算术相加。当前项目中与 diarrhea、proctitis、bleeding、flatulence 并列保存。",
       "作者报告的 pooled/composite severe GI 终点，反映 G>=3 GI 毒性的总体风险，不应解释为单一解剖部位事件，也不等于单项严重毒性的算术相加。",
       "作者表中用于 LN positive 更高强度情景的标签，应按原表理解，不宜在无原始说明时自行改写为单一剂量阈值。",
@@ -1443,6 +1445,102 @@ create_department_briefing_word <- function(output_dir = here::here("output", "t
   out
 }
 
+create_gi_specific_vs_pooled_definition_markdown <- function(output_dir = here::here("output", "tables")) {
+  fs::dir_create(output_dir, recurse = TRUE)
+
+  lines <- c(
+    "# EMBRACE GI Specific vs Pooled Toxicity Risk 定义",
+    "",
+    paste0("生成时间: ", Sys.time()),
+    "",
+    "## 一、审核结论",
+    "1. 现有项目已明确 pooled G>=2 / pooled G>=3 不是单项终点算术相加，这一点在 SOP 正文和 GI briefing 中已成立。",
+    "2. 现有项目此前缺少与 pooled 对应的 `specific toxicity risk` 成对定义，容易导致读者只看到 pooled 边界，看不到单项终点的定位。",
+    "3. README / QUICK_START 此前也未把该术语边界单独写明，项目说明层存在解释缺口。",
+    "",
+    "## 二、定义",
+    "### 1. Specific toxicity risk",
+    "指作者针对某一个明确症状或终点单独报告的风险，如 diarrhea G>=2、proctitis G>=2、bleeding G>=2、flatulence G>=2。",
+    "它反映的是单一终点在指定分级阈值下的风险，不能直接代表总体 GI 风险。",
+    "",
+    "### 2. Pooled toxicity risk",
+    "指作者定义的 pooled/composite 终点风险，如 pooled G>=2 或 pooled G>=3。",
+    "它反映的是总体 GI 毒性风险，用于描述综合风险水平，不等于多个单项 specific toxicity risk 的算术相加。",
+    "",
+    "## 三、推荐解释规则",
+    "1. 当报告 diarrhea、proctitis、bleeding、flatulence 时，应标注为 specific toxicity risk。",
+    "2. 当报告 pooled G>=2 或 pooled G>=3 时，应标注为 pooled/composite toxicity risk。",
+    "3. 不应用 pooled 风险替代单项终点解释，也不应用单项终点之和替代 pooled 风险。",
+    "4. 对 low/high intensity 情景，应同时交代 EBRT 与 OAR 组成条件。",
+    "",
+    "## 四、本项目中对应示例",
+    "- Specific toxicity risk: Low intensity 下 diarrhea G>=2 5y = 6.9%，proctitis G>=2 5y = 3.9%，bleeding G>=2 5y = 4.1%，flatulence G>=2 5y = 4.6%。",
+    "- Pooled toxicity risk: Low intensity 下 pooled G>=2 5y = 17.3%，pooled G>=3 5y = 1.6%。",
+    "- High intensity 下同理：specific 终点单列，pooled 终点单列。",
+    "",
+    "## 五、参考文献",
+    "1. Spampinato S, Fokdal LU, Pötter R, et al. Severity and Persistency of Late Gastrointestinal Morbidity in Patients with Locally Advanced Cervical Cancer: An EMBRACE Analysis. Int J Radiat Oncol Biol Phys. 2022;112:178-188.",
+    "2. National Cancer Institute. Common Terminology Criteria for Adverse Events (CTCAE) v3.0. Published August 9, 2006.",
+    ""
+  )
+
+  out <- file.path(output_dir, "EMBRACE_GI_Specific_vs_Pooled_Definition.md")
+  writeLines(lines, out, useBytes = TRUE)
+  out
+}
+
+create_gi_specific_vs_pooled_definition_word <- function(output_dir = here::here("output", "tables")) {
+  if (!has_officer) {
+    return(NULL)
+  }
+
+  officer <- asNamespace("officer")
+  out <- file.path(output_dir, "EMBRACE_GI_Specific_vs_Pooled_Definition.docx")
+  tmp_out <- file.path(output_dir, "EMBRACE_GI_Specific_vs_Pooled_Definition.tmp.docx")
+
+  doc <- officer$read_docx()
+  doc <- officer$body_add_par(doc, "EMBRACE GI Specific vs Pooled Toxicity Risk 定义", style = "heading 1")
+  doc <- officer$body_add_par(doc, paste("生成时间：", Sys.time()), style = "Normal")
+
+  add_block <- function(title, lines) {
+    doc <<- officer$body_add_par(doc, title, style = "heading 2")
+    for (line in lines) {
+      doc <<- officer$body_add_par(doc, line, style = "Normal")
+    }
+  }
+
+  add_block("一、审核结论", c(
+    "1. 现有项目已明确 pooled G>=2 / pooled G>=3 不是单项终点算术相加，这一点在 SOP 正文和 GI briefing 中已成立。",
+    "2. 现有项目此前缺少与 pooled 对应的 specific toxicity risk 成对定义，容易导致读者只看到 pooled 边界，看不到单项终点的定位。",
+    "3. README / QUICK_START 此前也未把该术语边界单独写明，项目说明层存在解释缺口。"
+  ))
+  add_block("二、定义", c(
+    "1. Specific toxicity risk：作者针对某一个明确症状或终点单独报告的风险，如 diarrhea G>=2、proctitis G>=2、bleeding G>=2、flatulence G>=2。",
+    "2. Pooled toxicity risk：作者定义的 pooled/composite 终点风险，如 pooled G>=2 或 pooled G>=3，反映总体 GI 毒性风险，不等于多个单项风险的算术相加。"
+  ))
+  add_block("三、推荐解释规则", c(
+    "1. diarrhea、proctitis、bleeding、flatulence 等单列终点按 specific toxicity risk 解释。",
+    "2. pooled G>=2、pooled G>=3 按 pooled/composite toxicity risk 解释。",
+    "3. 不用 pooled 风险替代单项终点解释，也不用单项终点之和替代 pooled 风险。",
+    "4. low/high intensity 情景需同时交代 EBRT 与 OAR 组成条件。"
+  ))
+  add_block("四、本项目中对应示例", c(
+    "Specific toxicity risk：Low intensity 下 diarrhea G>=2 5y = 6.9%，proctitis G>=2 5y = 3.9%，bleeding G>=2 5y = 4.1%，flatulence G>=2 5y = 4.6%。",
+    "Pooled toxicity risk：Low intensity 下 pooled G>=2 5y = 17.3%，pooled G>=3 5y = 1.6%。",
+    "High intensity 下同理：specific 终点单列，pooled 终点单列。"
+  ))
+  add_block("五、参考文献", c(
+    "1. Spampinato S, Fokdal LU, Pötter R, et al. Int J Radiat Oncol Biol Phys. 2022;112:178-188.",
+    "2. National Cancer Institute. Common Terminology Criteria for Adverse Events (CTCAE) v3.0. Published August 9, 2006."
+  ))
+
+  if (file.exists(tmp_out)) unlink(tmp_out)
+  print(doc, target = tmp_out)
+  if (file.exists(out)) unlink(out)
+  file.rename(tmp_out, out)
+  out
+}
+
 create_rectum_briefing_word <- function(output_dir = here::here("output", "tables")) {
   if (!has_officer) {
     return(NULL)
@@ -1647,6 +1745,8 @@ main_generate_clinical_tables <- function() {
   department_meeting_outline_markdown_file <- create_department_meeting_outline_markdown()
   department_briefing_word_file <- create_department_briefing_word()
   department_briefing_markdown_file <- create_department_briefing_markdown()
+  gi_specific_vs_pooled_word_file <- create_gi_specific_vs_pooled_definition_word()
+  gi_specific_vs_pooled_markdown_file <- create_gi_specific_vs_pooled_definition_markdown()
   rectum_briefing_word_file <- create_rectum_briefing_word()
   rectum_briefing_markdown_file <- create_rectum_briefing_markdown()
   rectum_meeting_outline_word_file <- create_rectum_meeting_outline_word()
@@ -1673,6 +1773,8 @@ main_generate_clinical_tables <- function() {
     department_meeting_outline_markdown_file = department_meeting_outline_markdown_file,
     department_briefing_word_file = department_briefing_word_file,
     department_briefing_markdown_file = department_briefing_markdown_file,
+    gi_specific_vs_pooled_word_file = gi_specific_vs_pooled_word_file,
+    gi_specific_vs_pooled_markdown_file = gi_specific_vs_pooled_markdown_file,
     rectum_briefing_word_file = rectum_briefing_word_file,
     rectum_briefing_markdown_file = rectum_briefing_markdown_file,
     rectum_meeting_outline_word_file = rectum_meeting_outline_word_file,

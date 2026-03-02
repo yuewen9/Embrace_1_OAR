@@ -26,6 +26,7 @@ source("run_analysis.R")
 其中：
 - `EMBRACE_Clinical_Standard_Tables.xlsx` 包含 `计划审核记录模板` 与 `计划审核记录单_打印版`
 - `EMBRACE_Digitization_Appendix.xlsx` 包含 `直肠优先任务`
+- `EMBRACE_GI_Specific_vs_Pooled_Definition.md` / `.docx` 用于解释 GI 中单项终点风险与 pooled/composite 风险的区别
 
 ## 常用函数
 
@@ -45,6 +46,13 @@ evaluate_planned_dose("Vagina", 65, "RV-RP")
 - `author_scenario`：作者直接给出的情景预测
 - `usable_for_sop_main = Yes`：可直接进入 SOP 主表
 - `usable_for_sop_main = No`：仅用于附录、方法说明或后续数字化任务
+
+### GI 补充说明
+
+- `specific toxicity risk`：单一终点风险，如 `diarrhea G>=2`、`proctitis G>=2`、`bleeding G>=2`
+- `pooled toxicity risk`：作者定义的 `pooled/composite` 终点风险，如 `pooled G>=2`、`pooled G>=3`
+- `pooled` 反映总体 GI 风险，不等于多个单项终点风险相加
+- `low/high intensity` 必须连同 `EBRT + Rectum D2cm3 + Bowel D2cm3` 条件一起解读
 
 ## 当前推荐的主表边界
 
