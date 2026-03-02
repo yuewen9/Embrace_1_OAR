@@ -465,6 +465,73 @@ create_gi_meeting_outline_markdown <- function(output_dir = here::here("output",
   out
 }
 
+create_vagina_briefing_markdown <- function(output_dir = here::here("output", "tables")) {
+  fs::dir_create(output_dir, recurse = TRUE)
+
+  lines <- c(
+    "# EMBRACE Vagina 科室汇报摘要",
+    "",
+    paste0("生成时间: ", Sys.time()),
+    "",
+    "## 一、汇报目的",
+    "本摘要用于科室讨论 EMBRACE 阴道狭窄剂量-效应结果在本中心 SOP 中的使用方式。",
+    "",
+    "## 二、核心结论",
+    "1. RV-RP 不高于 65 Gy 可作为 planning aim，但不宜写成绝对禁止线。",
+    "2. 汇报时建议同时说明 RV-RP 为 recto-vaginal reference point，源于参考点报告体系。",
+    "3. 当前主量化点为全队列 2 年 actuarial estimate 21%，以及作者模型在 55/65/75/85/95 Gy 的风险点。",
+    "",
+    "## 三、建议在汇报中直接展示的数字",
+    "- Whole cohort: 2y stenosis G>=2 = 21%",
+    "- RV-RP 55 Gy -> 16%",
+    "- RV-RP 65 Gy -> 20%",
+    "- RV-RP 75 Gy -> 27%",
+    "- RV-RP 85 Gy -> 34%",
+    "- RV-RP 95 Gy -> 43%",
+    "",
+    "## 四、建议科室确认的点",
+    "1. 是否接受将 RV-RP <=65 Gy 作为 planning aim 写入 SOP。",
+    "2. 是否要求在所有 RV-RP 表述旁同步写明其参考点属性。",
+    "3. 是否保留作者模型点作为风险告知依据，而不扩展为更多年度表。",
+    ""
+  )
+
+  out <- file.path(output_dir, "EMBRACE_Vagina_Briefing.md")
+  writeLines(lines, out, useBytes = TRUE)
+  out
+}
+
+create_vagina_meeting_outline_markdown <- function(output_dir = here::here("output", "tables")) {
+  fs::dir_create(output_dir, recurse = TRUE)
+
+  lines <- c(
+    "# EMBRACE Vagina 会议提纲（一页版）",
+    "",
+    paste0("生成时间: ", Sys.time()),
+    "",
+    "## 1. 会议结论建议",
+    "- RV-RP <=65 Gy 作为 planning aim 保留，不写成绝对禁止线。",
+    "- 所有 RV-RP 表述建议同时注明其为 recto-vaginal reference point。",
+    "",
+    "## 2. 建议直接展示的数字",
+    "- Whole cohort 2y stenosis G>=2: 21%",
+    "- RV-RP 55/65/75/85/95 Gy -> 16/20/27/34/43%",
+    "",
+    "## 3. 风险边界提醒",
+    "- 现有主证据是 2 年 actuarial estimate 和作者模型点，不是完整 2-5 年年度表。",
+    "- RV-RP 属参考点体系，不宜直接等同于现代体积参数。",
+    "",
+    "## 4. 需要科室表决的事项",
+    "- 是否接受 RV-RP <=65 Gy 作为 planning aim 写入 SOP。",
+    "- 是否在正式文案中固定加入 RV-RP 术语解释。",
+    ""
+  )
+
+  out <- file.path(output_dir, "EMBRACE_Vagina_Meeting_Outline.md")
+  writeLines(lines, out, useBytes = TRUE)
+  out
+}
+
 create_sop_simplified_markdown <- function(output_dir = here::here("output", "tables")) {
   fs::dir_create(output_dir, recurse = TRUE)
   summary_df <- make_sop_summary_sheet()
@@ -926,6 +993,101 @@ create_gi_meeting_outline_word <- function(output_dir = here::here("output", "ta
   out
 }
 
+create_vagina_briefing_word <- function(output_dir = here::here("output", "tables")) {
+  if (!has_officer) {
+    return(NULL)
+  }
+
+  officer <- asNamespace("officer")
+  out <- file.path(output_dir, "EMBRACE_Vagina_Briefing.docx")
+  tmp_out <- file.path(output_dir, "EMBRACE_Vagina_Briefing.tmp.docx")
+
+  doc <- officer$read_docx()
+  doc <- officer$body_add_par(doc, "EMBRACE Vagina 科室汇报摘要", style = "heading 1")
+  doc <- officer$body_add_par(doc, paste("生成时间：", Sys.time()), style = "Normal")
+  doc <- officer$body_add_par(doc, "一、核心结论", style = "heading 2")
+  for (line in c(
+    "1. RV-RP 不高于 65 Gy 可作为 planning aim，但不宜写成绝对禁止线。",
+    "2. 汇报时建议同时说明 RV-RP 为 recto-vaginal reference point，源于参考点报告体系。",
+    "3. 当前主量化点为全队列 2 年 actuarial estimate 21%，以及作者模型在 55/65/75/85/95 Gy 的风险点。"
+  )) {
+    doc <- officer$body_add_par(doc, line, style = "Normal")
+  }
+  doc <- officer$body_add_par(doc, "二、建议在汇报中直接展示的数字", style = "heading 2")
+  for (line in c(
+    "Whole cohort: 2y stenosis G>=2 = 21%",
+    "RV-RP 55 Gy -> 16%",
+    "RV-RP 65 Gy -> 20%",
+    "RV-RP 75 Gy -> 27%",
+    "RV-RP 85 Gy -> 34%",
+    "RV-RP 95 Gy -> 43%"
+  )) {
+    doc <- officer$body_add_par(doc, line, style = "Normal")
+  }
+  doc <- officer$body_add_par(doc, "三、建议科室确认的点", style = "heading 2")
+  for (line in c(
+    "1. 是否接受将 RV-RP <=65 Gy 作为 planning aim 写入 SOP。",
+    "2. 是否要求在所有 RV-RP 表述旁同步写明其参考点属性。",
+    "3. 是否保留作者模型点作为风险告知依据，而不扩展为更多年度表。"
+  )) {
+    doc <- officer$body_add_par(doc, line, style = "Normal")
+  }
+
+  if (file.exists(tmp_out)) unlink(tmp_out)
+  print(doc, target = tmp_out)
+  if (file.exists(out)) unlink(out)
+  file.rename(tmp_out, out)
+  out
+}
+
+create_vagina_meeting_outline_word <- function(output_dir = here::here("output", "tables")) {
+  if (!has_officer) {
+    return(NULL)
+  }
+
+  officer <- asNamespace("officer")
+  out <- file.path(output_dir, "EMBRACE_Vagina_Meeting_Outline.docx")
+  tmp_out <- file.path(output_dir, "EMBRACE_Vagina_Meeting_Outline.tmp.docx")
+
+  doc <- officer$read_docx()
+  doc <- officer$body_add_par(doc, "EMBRACE Vagina 会议提纲（一页版）", style = "heading 1")
+  doc <- officer$body_add_par(doc, paste("生成时间：", Sys.time()), style = "Normal")
+  doc <- officer$body_add_par(doc, "1. 会议结论建议", style = "heading 2")
+  for (line in c(
+    "RV-RP <=65 Gy 作为 planning aim 保留，不写成绝对禁止线。",
+    "所有 RV-RP 表述建议同时注明其为 recto-vaginal reference point。"
+  )) {
+    doc <- officer$body_add_par(doc, line, style = "Normal")
+  }
+  doc <- officer$body_add_par(doc, "2. 建议直接展示的数字", style = "heading 2")
+  for (line in c(
+    "Whole cohort 2y stenosis G>=2: 21%",
+    "RV-RP 55/65/75/85/95 Gy -> 16/20/27/34/43%"
+  )) {
+    doc <- officer$body_add_par(doc, line, style = "Normal")
+  }
+  doc <- officer$body_add_par(doc, "3. 风险边界提醒", style = "heading 2")
+  for (line in c(
+    "现有主证据是 2 年 actuarial estimate 和作者模型点，不是完整 2-5 年年度表。",
+    "RV-RP 属参考点体系，不宜直接等同于现代体积参数。"
+  )) {
+    doc <- officer$body_add_par(doc, line, style = "Normal")
+  }
+  doc <- officer$body_add_par(doc, "4. 需要科室表决的事项", style = "heading 2")
+  for (line in c(
+    "是否接受 RV-RP <=65 Gy 作为 planning aim 写入 SOP。",
+    "是否在正式文案中固定加入 RV-RP 术语解释。"
+  )) {
+    doc <- officer$body_add_par(doc, line, style = "Normal")
+  }
+
+  if (file.exists(tmp_out)) unlink(tmp_out)
+  print(doc, target = tmp_out)
+  if (file.exists(out)) unlink(out)
+  file.rename(tmp_out, out)
+  out
+}
+
 main_generate_clinical_tables <- function() {
   excel_file <- create_clinical_standard_excel()
   word_file <- create_clinical_standard_word()
@@ -936,6 +1098,10 @@ main_generate_clinical_tables <- function() {
   gi_briefing_markdown_file <- create_gi_briefing_markdown()
   gi_meeting_outline_word_file <- create_gi_meeting_outline_word()
   gi_meeting_outline_markdown_file <- create_gi_meeting_outline_markdown()
+  vagina_briefing_word_file <- create_vagina_briefing_word()
+  vagina_briefing_markdown_file <- create_vagina_briefing_markdown()
+  vagina_meeting_outline_word_file <- create_vagina_meeting_outline_word()
+  vagina_meeting_outline_markdown_file <- create_vagina_meeting_outline_markdown()
   list(
     excel_file = excel_file,
     word_file = word_file,
@@ -945,7 +1111,11 @@ main_generate_clinical_tables <- function() {
     gi_briefing_word_file = gi_briefing_word_file,
     gi_briefing_markdown_file = gi_briefing_markdown_file,
     gi_meeting_outline_word_file = gi_meeting_outline_word_file,
-    gi_meeting_outline_markdown_file = gi_meeting_outline_markdown_file
+    gi_meeting_outline_markdown_file = gi_meeting_outline_markdown_file,
+    vagina_briefing_word_file = vagina_briefing_word_file,
+    vagina_briefing_markdown_file = vagina_briefing_markdown_file,
+    vagina_meeting_outline_word_file = vagina_meeting_outline_word_file,
+    vagina_meeting_outline_markdown_file = vagina_meeting_outline_markdown_file
   )
 }
 
