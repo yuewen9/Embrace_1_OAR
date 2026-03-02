@@ -323,7 +323,7 @@ create_sop_core_markdown <- function(output_dir = here::here("output", "tables")
     "",
     "## 五、建议写入科室 SOP 的主条款草案",
     "1. 直肠",
-    "直肠 D2cm3 达到或超过 75 Gy 时，不建议作为常规计划目标；依据 Mazeron 2016，相关分层中 3 年直肠瘘 G>=2 风险为 12.5%。",
+    "直肠 D2cm3 达到或超过 75 Gy 时，原则上不建议作为常规计划目标；依据 Mazeron 2016，相关分层中 3 年直肠瘘 G>=2 风险为 12.5%。",
     "直肠 D2cm3 低于 65 Gy 可作为优选计划方向；作者报告该阈值以下直肠毒性相对更低，并给出 60/65/70/75 Gy 的 3 年模型锚点。",
     "",
     "2. 膀胱",
@@ -338,7 +338,22 @@ create_sop_core_markdown <- function(output_dir = here::here("output", "tables")
     "对 low intensity 情景，可引用 5 年 pooled G>=3 风险 1.6% 与 pooled G>=2 风险 17.3%。",
     "对 high intensity 情景，可引用 5 年 pooled G>=3 风险 10.1% 与 pooled G>=2 风险 28.0%。",
     "",
-    "## 六、各器官主表细项"
+    "## 六、计划审核流程",
+    "1. 首次形成计划后，应先核对靶区覆盖和四器官主约束摘要，再进入病例讨论。",
+    "2. 当任一指标接近或超过本草案中的建议阈值时，应由主治医师、物理师和执行计划人员共同记录取舍依据。",
+    "3. 对涉及肿瘤控制优先的情形，可保留例外计划，但不应省略剂量取舍记录。",
+    "",
+    "## 七、例外情形记录要求",
+    "1. 如因肿瘤侵犯范围、退缩不足、解剖变异或既往治疗因素导致常规目标难以满足，应在计划审核单中单列说明。",
+    "2. 例外记录至少包含受影响器官、对应剂量指标、未满足原因、替代控制措施和审核结论。",
+    "3. 对 GI 情景风险的采用，应写明所引用的是作者情景预测，而非单一剂量阈值。",
+    "",
+    "## 八、随访与复盘要求",
+    "1. 随访记录应尽量区分 physician-assessed 与 patient-reported 终点，避免不同口径混记。",
+    "2. 当出现与主表重点终点相关的晚期毒性时，建议纳入科内复盘，核对计划剂量、终点定义与随访时间点。",
+    "3. 如后续完成曲线数字化或新增高质量证据，应按版本管理方式更新本草案，不直接覆盖既有条文。",
+    "",
+    "## 九、各器官主表细项"
   )
 
   lines <- append_rows(lines, rectum_main, "直肠")
@@ -349,7 +364,7 @@ create_sop_core_markdown <- function(output_dir = here::here("output", "tables")
   lines <- c(lines, "")
   lines <- append_rows(lines, gi_main, "胃肠道")
 
-  lines <- c(lines, "", "## 七、当前证据缺口")
+  lines <- c(lines, "", "## 十、当前证据缺口")
   for (i in seq_len(nrow(gaps_df))) {
     row <- gaps_df[i, ]
     lines <- c(lines, paste0("- ", row$器官, ": ", row$缺口, " 处理原则: ", row$SOP处理原则))
@@ -358,12 +373,12 @@ create_sop_core_markdown <- function(output_dir = here::here("output", "tables")
   lines <- c(
     lines,
     "",
-    "## 八、数字化附录使用规则",
+    "## 十一、数字化附录使用规则",
     "1. 对需补齐的端点执行曲线数字化时，必须记录图号、坐标轴校准方法、提取人和日期。",
     "2. 若原文给出的是阈值表述，如 <5%，则附录中应保留原表述，不强行转写为精确值。",
     "3. 数字化结果仅进入附录，不直接覆盖主表。",
     "",
-    "## 九、审核与更新建议",
+    "## 十二、审核与更新建议",
     "1. 先由物理师与放疗医师共同确认主条款摘要是否符合本中心计划习惯。",
     "2. 再决定是否启动 Rectum、Vagina 等曲线数字化补充工作。",
     "3. 经科室审核后，再形成最终中文版 SOP 条文与签发版文档。",
@@ -432,25 +447,40 @@ create_clinical_standard_word <- function(output_dir = here::here("output", "tab
     "4. RV-RP 不高于 65 Gy 可作为 planning aim，不宜直接写成绝对禁止线。",
     "5. 胃肠道部分建议采用情景化风险提示，不建议简单表述为单一 hard constraint。"
   ))
-  doc <- add_table_block(doc, "五、证据分层规则", "定义本工作簿中 author_observed / author_model / author_scenario 等标签。", make_evidence_rules_sheet())
-  doc <- add_table_block(doc, "六、直肠", "仅含作者明示证据。", make_authoritative_sheet(data$by_organ$rectum))
-  doc <- add_table_block(doc, "七、膀胱", "仅含作者明示证据。", make_authoritative_sheet(data$by_organ$bladder))
-  doc <- add_table_block(doc, "八、阴道", "仅含作者明示证据。", make_authoritative_sheet(data$by_organ$vagina))
-  doc <- add_table_block(doc, "九、胃肠道", "仅含作者明示情景预测和正文中明示的分层陈述。", make_authoritative_sheet(data$by_organ$gi))
-  doc <- add_table_block(doc, "十、终点定义", "当前仅保留本文献中直接可用的阴道狭窄分级定义。", make_endpoint_definition_sheet())
-  doc <- add_table_block(doc, "十一、证据缺口", "以下内容不建议直接写入主表。", make_gap_sheet())
+  doc <- add_paragraph_block(doc, "五、计划审核流程", c(
+    "1. 首次形成计划后，应先核对靶区覆盖和四器官主约束摘要，再进入病例讨论。",
+    "2. 当任一指标接近或超过本草案中的建议阈值时，应由主治医师、物理师和执行计划人员共同记录取舍依据。",
+    "3. 对涉及肿瘤控制优先的情形，可保留例外计划，但不应省略剂量取舍记录。"
+  ))
+  doc <- add_paragraph_block(doc, "六、例外情形记录要求", c(
+    "1. 如因肿瘤侵犯范围、退缩不足、解剖变异或既往治疗因素导致常规目标难以满足，应在计划审核单中单列说明。",
+    "2. 例外记录至少包含受影响器官、对应剂量指标、未满足原因、替代控制措施和审核结论。",
+    "3. 对 GI 情景风险的采用，应写明所引用的是作者情景预测，而非单一剂量阈值。"
+  ))
+  doc <- add_paragraph_block(doc, "七、随访与复盘要求", c(
+    "1. 随访记录应尽量区分 physician-assessed 与 patient-reported 终点，避免不同口径混记。",
+    "2. 当出现与主表重点终点相关的晚期毒性时，建议纳入科内复盘，核对计划剂量、终点定义与随访时间点。",
+    "3. 如后续完成曲线数字化或新增高质量证据，应按版本管理方式更新本草案，不直接覆盖既有条文。"
+  ))
+  doc <- add_table_block(doc, "八、证据分层规则", "定义本工作簿中 author_observed / author_model / author_scenario 等标签。", make_evidence_rules_sheet())
+  doc <- add_table_block(doc, "九、直肠", "仅含作者明示证据。", make_authoritative_sheet(data$by_organ$rectum))
+  doc <- add_table_block(doc, "十、膀胱", "仅含作者明示证据。", make_authoritative_sheet(data$by_organ$bladder))
+  doc <- add_table_block(doc, "十一、阴道", "仅含作者明示证据。", make_authoritative_sheet(data$by_organ$vagina))
+  doc <- add_table_block(doc, "十二、胃肠道", "仅含作者明示情景预测和正文中明示的分层陈述。", make_authoritative_sheet(data$by_organ$gi))
+  doc <- add_table_block(doc, "十三、终点定义", "当前仅保留本文献中直接可用的阴道狭窄分级定义。", make_endpoint_definition_sheet())
+  doc <- add_table_block(doc, "十四、证据缺口", "以下内容不建议直接写入主表。", make_gap_sheet())
 
   if (nrow(data$digitization_queue) > 0) {
-    doc <- add_table_block(doc, "十二、数字化附录任务", "供后续补齐曲线数据时使用。数字化结果应单列管理，不直接替代主表。", make_digitization_summary_sheet(data$digitization_queue))
+    doc <- add_table_block(doc, "十五、数字化附录任务", "供后续补齐曲线数据时使用。数字化结果应单列管理，不直接替代主表。", make_digitization_summary_sheet(data$digitization_queue))
   }
 
-  doc <- add_paragraph_block(doc, "十三、审核建议", c(
+  doc <- add_paragraph_block(doc, "十六、审核建议", c(
     "1. 先由物理师与放疗医师共同确认主条款摘要是否符合本中心计划习惯。",
     "2. 对拟采用的“原则上不建议”“可作为 planning aim”“建议单独审查”等措辞，需由科主任或质控负责人最后审定。",
     "3. 完成审核后，再形成签发版制度文本。"
   ))
 
-  doc <- add_table_block(doc, "十四、参考文献信息", NULL, data$literature)
+  doc <- add_table_block(doc, "十七、参考文献信息", NULL, data$literature)
 
   if (file.exists(tmp_out)) {
     unlink(tmp_out)
