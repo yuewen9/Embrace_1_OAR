@@ -26,7 +26,7 @@ create_digitization_queue <- function() {
       "Proctitis",
       "Overall rectal morbidity",
       "Fistula",
-      "Stenosis",
+      "Stenosis (whole cohort)",
       "Stenosis",
       "Cystitis or bleeding grouped curve check",
       "Dose-stratified bleeding"
@@ -36,30 +36,30 @@ create_digitization_queue <- function() {
       "KM annual risk",
       "KM annual risk",
       "KM annual risk",
-      "KM annual risk",
+      "Whole-cohort actuarial trend only",
       "Actuarial annual trend if curve exists",
       "Grouped curve verification only",
       "5-year grouped KM statement verification"
     ),
     target_years = c("2,3,4,5", "2,3,4,5", "2,3,4,5", "2,3,4,5", "2,3,4,5", "2,3,4,5", "4", "5"),
     source_figure_or_table = c(
-      "Mazeron 2016 KM figure",
-      "Mazeron 2016 KM figure",
-      "Mazeron 2016 KM figure",
-      "Mazeron 2016 KM figure",
-      "Mazeron 2016 KM figure",
+      "Mazeron 2016 Fig. 4D",
+      "Mazeron 2016 Fig. 4C",
+      "Mazeron 2016 Fig. 4A",
+      "Mazeron 2016 Fig. 4B",
+      "Mazeron 2016 Fig. 2C",
       "Kirchheiner 2016 published curve figure",
       "Spampinato 2021 published grouped figure",
       "Spampinato 2022 published grouped statement/figure"
     ),
     source_priority = c("high", "high", "high", "medium", "medium", "medium", "low", "low"),
-    status = c("captured_round1", "captured_round1", "captured_round1", "queued", "queued", "pending", "pending", "pending"),
+    status = c("captured_round1", "captured_round1", "captured_round1", "captured_round1", "reframed_pending", "pending", "pending", "pending"),
     rationale = c(
       "Authors give 3-year KM and 5-year prevalence, but not annual KM table.",
       "Authors give 3-year KM only.",
       "Model anchors exist, but annual observed KM table is absent.",
       "Fistula is clinically critical and accumulates over time, but annual KM table is absent.",
-      "Stenosis appears time-dependent; appendix-only reconstruction may help local review.",
+      "Paper provides whole-cohort actuarial stenosis curve in Fig. 2C, not dose-grouped Fig. 4-style subgroups.",
       "Authors give 2-year actuarial estimate and model anchors, not annual table.",
       "Sparse-event endpoints require careful interpretation.",
       "Main SOP uses author text; digitization would be appendix-only."
@@ -69,17 +69,17 @@ create_digitization_queue <- function() {
       "Use WebPlotDigitizer or equivalent and record axis calibration.",
       "Use WebPlotDigitizer or equivalent and record axis calibration.",
       "Use WebPlotDigitizer or equivalent and keep wide uncertainty note.",
-      "Use WebPlotDigitizer or equivalent and keep appendix-only label.",
+      "Do not create dose subgroups; keep as whole-cohort appendix-only actuarial trend.",
       "Digitized values must remain appendix-only.",
       "Do not upgrade crude incidence into KM without source support.",
       "Preserve original wording if source says <5% rather than exact value."
     ),
     figure_reference = c(
-      "Mazeron 2016 rectal morbidity KM panel",
-      "Mazeron 2016 rectal morbidity KM panel",
-      "Mazeron 2016 rectal morbidity KM panel",
-      "Mazeron 2016 rectal morbidity KM panel",
-      "Mazeron 2016 rectal morbidity KM panel",
+      "Mazeron 2016 Fig. 4D",
+      "Mazeron 2016 Fig. 4C",
+      "Mazeron 2016 Fig. 4A",
+      "Mazeron 2016 Fig. 4B",
+      "Mazeron 2016 Fig. 2C",
       "Kirchheiner 2016 stenosis figure",
       "Spampinato 2021 grouped bladder figure",
       "Spampinato 2022 grouped GI statement/figure"
@@ -89,7 +89,7 @@ create_digitization_queue <- function() {
       "Check if endpoint curve shares axis with bleeding curve.",
       "Differentiate observed KM from model anchors.",
       "Confirm event count is sufficient for stable extraction.",
-      "Flag if curve visually approximates prevalence rather than actuarial risk.",
+      "Keep as whole-cohort curve and separate Grade 1-4 from Grade 2-4.",
       "Do not relabel as KM if source is actuarial trend only.",
       "Keep as grouped verification only.",
       "Retain wording if source reports threshold statement."
@@ -184,10 +184,20 @@ create_round1_captured_results <- function() {
     ">=75 Gy" = c("2" = 11.8, "3" = 11.8, "4" = 11.8, "5" = 11.8)
   )
 
+  fistula_values <- list(
+    "<55 Gy" = c("2" = 0.0, "3" = 0.0, "4" = 0.0, "5" = 0.0),
+    "55-60 Gy" = c("2" = 0.0, "3" = 0.9, "4" = 0.9, "5" = 0.9),
+    "60-65 Gy" = c("2" = 0.0, "3" = 0.0, "4" = 1.0, "5" = 1.0),
+    "65-70 Gy" = c("2" = 1.2, "3" = 2.7, "4" = 2.7, "5" = 2.7),
+    "70-75 Gy" = c("2" = 0.9, "3" = 1.2, "4" = 2.7, "5" = 2.7),
+    ">=75 Gy" = c("2" = 7.8, "3" = 12.5, "4" = 12.5, "5" = 12.5)
+  )
+
   bind_rows(
     build_rows("R-03", "Overall rectal morbidity", overall_values),
     build_rows("R-02", "Proctitis", proctitis_values),
-    build_rows("R-01", "Bleeding", bleeding_values)
+    build_rows("R-01", "Bleeding", bleeding_values),
+    build_rows("R-04", "Fistula", fistula_values)
   )
 }
 
@@ -208,11 +218,19 @@ create_rectum_priority_sheet <- function(queue) {
 
 load_captured_results <- function(data_dir = here::here("data", "processed")) {
   file <- file.path(data_dir, "digitization_captured_results.csv")
-  template <- create_digitization_capture_template()
+  round1 <- create_round1_captured_results() %>%
+    mutate(extraction_date = as.character(extraction_date))
   if (file.exists(file)) {
-    read_csv(file, show_col_types = FALSE)
+    existing <- read_csv(file, show_col_types = FALSE) %>%
+      mutate(extraction_date = as.character(extraction_date))
+    missing <- anti_join(
+      round1,
+      existing,
+      by = c("task_id", "organ", "endpoint", "dose_group", "grade", "statistic_type", "year")
+    )
+    bind_rows(existing, missing)
   } else {
-    create_round1_captured_results()
+    round1
   }
 }
 
