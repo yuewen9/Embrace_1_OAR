@@ -40,11 +40,17 @@
 |------|------|
 | `output/tables/EMBRACE_Clinical_Standard_Tables.xlsx` | SOP 主工作簿 |
 | `output/tables/EMBRACE_Clinical_Standard_Guideline.docx` | Word 版科室规范草案 |
+| `output/tables/EMBRACE_Clinical_Standard_Guideline_简化版.docx` | Word 版简化草案，用于病例讨论和快速沟通 |
 | `output/tables/EMBRACE_SOP_Core_Text.md` | Markdown 正文草案 |
+| `output/tables/EMBRACE_SOP_Core_Text_简化版.md` | Markdown 简化版正文 |
 | `output/tables/EMBRACE_Digitization_Appendix.xlsx` | 曲线数字化附录模板 |
 | `data/processed/embrace_all_data.rds` | 结构化证据数据 |
 | `data/processed/digitization_queue.csv` | 数字化任务清单 |
 | `output/legacy/` | 旧版输出归档目录 |
+
+补充说明：
+- `EMBRACE_Clinical_Standard_Tables.xlsx` 现包含 `职责分工`、`计划审核记录模板` 和 `计划审核记录单_打印版`
+- `EMBRACE_Digitization_Appendix.xlsx` 现包含 `直肠优先任务`，优先用于 Rectum 2-5 年曲线数字化
 
 ## 使用方法
 

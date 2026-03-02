@@ -147,6 +147,46 @@ make_review_template_sheet <- function() {
   )
 }
 
+make_review_form_sheet <- function() {
+  tibble(
+    模块 = c(
+      "基本信息", "基本信息", "基本信息", "基本信息",
+      "肿瘤与靶区", "肿瘤与靶区",
+      "OAR关键指标", "OAR关键指标", "OAR关键指标", "OAR关键指标",
+      "审核判断", "审核判断", "审核判断", "审核判断", "审核判断",
+      "签署", "签署", "签署"
+    ),
+    字段 = c(
+      "病例编号", "计划日期", "主治医师", "物理师",
+      "FIGO分期/病变范围", "靶区覆盖是否达标",
+      "直肠D2cm3", "膀胱D2cm3", "RV-RP", "GI情景引用",
+      "是否存在例外情形", "未满足项或高风险项", "取舍依据", "替代控制措施", "审核结论",
+      "计划执行人员", "复核人", "复核日期"
+    ),
+    记录值 = rep("", 18),
+    填写提示 = c(
+      "填写院内唯一病例标识",
+      "YYYY-MM-DD",
+      "签名/姓名",
+      "签名/姓名",
+      "概述病变范围及影响约束的关键因素",
+      "是/否",
+      "记录EQD2数值并标注是否接近建议阈值",
+      "记录EQD2数值并说明是否需单独审查",
+      "记录EQD2数值",
+      "Low intensity / High intensity / 不适用",
+      "是/否",
+      "列出受影响器官、指标与终点",
+      "说明肿瘤控制与器官风险的取舍",
+      "如优化摆位、分次调整、强化随访等",
+      "通过/附条件通过/退回优化",
+      "签名/姓名",
+      "签名/姓名",
+      "YYYY-MM-DD"
+    )
+  )
+}
+
 make_evidence_rules_sheet <- function() {
   tibble(
     字段 = c(
@@ -273,6 +313,28 @@ style_sheet <- function(wb, sheet_name, data, type_col = NULL) {
   }
 }
 
+style_review_form_sheet <- function(wb, sheet_name, data) {
+  title_style <- createStyle(fontSize = 13, textDecoration = "Bold", halign = "center", valign = "center")
+  header_style <- createStyle(fontSize = 11, fontColour = "#FFFFFF", fgFill = "#1F4E78", textDecoration = "Bold", border = "TopBottomLeftRight", halign = "center", valign = "center", wrapText = TRUE)
+  body_style <- createStyle(border = "TopBottomLeftRight", valign = "top", wrapText = TRUE)
+  value_style <- createStyle(border = "TopBottomLeftRight", fgFill = "#FFF8E1", valign = "top", wrapText = TRUE)
+
+  addWorksheet(wb, sheet_name, gridLines = FALSE)
+  mergeCells(wb, sheet_name, cols = 1:4, rows = 1)
+  writeData(wb, sheet_name, x = "EMBRACE 宫颈放疗计划审核记录单", startCol = 1, startRow = 1)
+  addStyle(wb, sheet_name, title_style, rows = 1, cols = 1, gridExpand = TRUE, stack = TRUE)
+  writeData(wb, sheet_name, data, startRow = 3, headerStyle = header_style)
+  addStyle(wb, sheet_name, body_style, rows = 4:(nrow(data) + 3), cols = 1:4, gridExpand = TRUE, stack = TRUE)
+  addStyle(wb, sheet_name, value_style, rows = 4:(nrow(data) + 3), cols = 3, gridExpand = TRUE, stack = TRUE)
+  setColWidths(wb, sheet_name, cols = 1, widths = 12)
+  setColWidths(wb, sheet_name, cols = 2, widths = 20)
+  setColWidths(wb, sheet_name, cols = 3, widths = 26)
+  setColWidths(wb, sheet_name, cols = 4, widths = 38)
+  setRowHeights(wb, sheet_name, rows = 1, heights = 24)
+  freezePane(wb, sheet_name, firstActiveRow = 4)
+  pageSetup(wb, sheet = sheet_name, orientation = "portrait", paperSize = 9, fitToWidth = 1, fitToHeight = 1)
+}
+
 create_clinical_standard_excel <- function(output_dir = here::here("output", "tables")) {
   fs::dir_create(output_dir, recurse = TRUE)
   data <- load_data_for_clinical_tables()
@@ -300,8 +362,51 @@ create_clinical_standard_excel <- function(output_dir = here::here("output", "ta
     style_sheet(wb, sheet_name, sheets[[sheet_name]], type_col)
   }
 
+  style_review_form_sheet(wb, "计划审核记录单_打印版", make_review_form_sheet())
+
   out <- file.path(output_dir, "EMBRACE_Clinical_Standard_Tables.xlsx")
   saveWorkbook(wb, out, overwrite = TRUE)
+  out
+}
+
+create_sop_simplified_markdown <- function(output_dir = here::here("output", "tables")) {
+  fs::dir_create(output_dir, recurse = TRUE)
+  summary_df <- make_sop_summary_sheet()
+
+  lines <- c(
+    "# EMBRACE 宫颈放疗 OAR 晚期毒性科室规范草案（简化版）",
+    "",
+    paste0("生成时间: ", Sys.time()),
+    "",
+    "## 一、使用说明",
+    "本简化版用于病例讨论、计划审核和快速沟通，仅保留当前 SOP 草案中的主锚点和记录要点。",
+    "",
+    "## 二、主约束摘要"
+  )
+
+  for (i in seq_len(nrow(summary_df))) {
+    row <- summary_df[i, ]
+    lines <- c(lines, paste0("- ", row$器官, " | ", row$建议或情景, " | ", row$终点, " | ", row$主数字))
+  }
+
+  lines <- c(
+    lines,
+    "",
+    "## 三、审核要点",
+    "1. 直肠 D2cm3 达到或超过 75 Gy 时，原则上不建议作为常规计划目标。",
+    "2. 膀胱 D2cm3 可先以 75 Gy 作为参考起点；达到 80 Gy 或以上时建议单独审查。",
+    "3. RV-RP 不高于 65 Gy 可作为 planning aim，不宜写成绝对禁止线。",
+    "4. GI 部分采用情景化风险提示，不建议简化成单一硬阈值。",
+    "",
+    "## 四、记录要点",
+    "1. 审核时至少记录病例编号、关键剂量指标、未满足项、取舍依据和审核结论。",
+    "2. 如存在例外情形，应写明医学原因和替代控制措施。",
+    "3. 数字化或二次提取结果不得直接替代作者原始证据。",
+    ""
+  )
+
+  out <- file.path(output_dir, "EMBRACE_SOP_Core_Text_简化版.md")
+  writeLines(lines, out, useBytes = TRUE)
   out
 }
 
@@ -469,6 +574,7 @@ create_clinical_standard_word <- function(output_dir = here::here("output", "tab
   doc <- officer$body_add_par(doc, "版本：v0.0.2", style = "Normal")
   doc <- officer$body_add_par(doc, paste("生成时间：", Sys.time()), style = "Normal")
   doc <- officer$body_add_par(doc, "状态：工作草案", style = "Normal")
+  doc <- officer$body_add_par(doc, "批准：__________    审核：__________    起草：__________", style = "Normal")
 
   add_paragraph_block <- function(doc, title, lines) {
     doc <- officer$body_add_par(doc, title, style = "heading 2")
@@ -565,11 +671,78 @@ create_clinical_standard_word <- function(output_dir = here::here("output", "tab
   fallback_out
 }
 
+create_clinical_standard_word_simplified <- function(output_dir = here::here("output", "tables")) {
+  if (!has_officer) {
+    return(NULL)
+  }
+
+  officer <- asNamespace("officer")
+  out <- file.path(output_dir, "EMBRACE_Clinical_Standard_Guideline_简化版.docx")
+  tmp_out <- file.path(output_dir, "EMBRACE_Clinical_Standard_Guideline_简化版.tmp.docx")
+  fallback_out <- file.path(
+    output_dir,
+    paste0("EMBRACE_Clinical_Standard_Guideline_简化版_", format(Sys.time(), "%Y%m%d_%H%M%S"), ".docx")
+  )
+
+  doc <- officer$read_docx()
+  doc <- officer$body_add_par(doc, "EMBRACE 宫颈放疗 OAR 晚期毒性科室规范草案（简化版）", style = "heading 1")
+  doc <- officer$body_add_par(doc, "版本：v0.0.2", style = "Normal")
+  doc <- officer$body_add_par(doc, paste("生成时间：", Sys.time()), style = "Normal")
+  doc <- officer$body_add_par(doc, "批准：__________    审核：__________    起草：__________", style = "Normal")
+  doc <- officer$body_add_par(doc, "用途：用于病例讨论、计划审核和快速沟通。", style = "Normal")
+  doc <- officer$body_add_par(doc, "一、主约束摘要", style = "heading 2")
+  doc <- officer$body_add_table(doc, value = make_sop_summary_sheet())
+  doc <- officer$body_add_par(doc, "二、审核要点", style = "heading 2")
+  for (line in c(
+    "1. 直肠 D2cm3 达到或超过 75 Gy 时，原则上不建议作为常规计划目标。",
+    "2. 膀胱 D2cm3 可先以 75 Gy 作为参考起点；达到 80 Gy 或以上时建议单独审查。",
+    "3. RV-RP 不高于 65 Gy 可作为 planning aim，不宜写成绝对禁止线。",
+    "4. GI 部分采用情景化风险提示，不建议简化成单一硬阈值。"
+  )) {
+    doc <- officer$body_add_par(doc, line, style = "Normal")
+  }
+  doc <- officer$body_add_par(doc, "三、记录要点", style = "heading 2")
+  for (line in c(
+    "1. 审核时至少记录病例编号、关键剂量指标、未满足项、取舍依据和审核结论。",
+    "2. 如存在例外情形，应写明医学原因和替代控制措施。",
+    "3. 数字化或二次提取结果不得直接替代作者原始证据。"
+  )) {
+    doc <- officer$body_add_par(doc, line, style = "Normal")
+  }
+  doc <- officer$body_add_par(doc, "四、计划审核记录模板", style = "heading 2")
+  doc <- officer$body_add_table(doc, value = make_review_template_sheet())
+
+  if (file.exists(tmp_out)) {
+    unlink(tmp_out)
+  }
+  print(doc, target = tmp_out)
+  if (file.exists(out)) {
+    unlink(out)
+  }
+  renamed <- file.rename(tmp_out, out)
+  if (isTRUE(renamed)) {
+    return(out)
+  }
+
+  file.copy(tmp_out, fallback_out, overwrite = TRUE)
+  unlink(tmp_out)
+  warning("Primary simplified Word output was locked. Wrote fallback file instead: ", fallback_out)
+  fallback_out
+}
+
 main_generate_clinical_tables <- function() {
   excel_file <- create_clinical_standard_excel()
   word_file <- create_clinical_standard_word()
   markdown_file <- create_sop_core_markdown()
-  list(excel_file = excel_file, word_file = word_file, markdown_file = markdown_file)
+  simplified_word_file <- create_clinical_standard_word_simplified()
+  simplified_markdown_file <- create_sop_simplified_markdown()
+  list(
+    excel_file = excel_file,
+    word_file = word_file,
+    markdown_file = markdown_file,
+    simplified_word_file = simplified_word_file,
+    simplified_markdown_file = simplified_markdown_file
+  )
 }
 
 if (!interactive()) {

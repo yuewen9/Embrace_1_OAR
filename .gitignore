@@ -47,3 +47,4 @@ packrat/
 output/tables/*.tmp.docx
 output/tables/~$*.docx
 output/tables/EMBRACE_Clinical_Standard_Guideline_*.docx
+!output/tables/EMBRACE_Clinical_Standard_Guideline_简化版.docx

@@ -57,6 +57,16 @@ if (!is.null(results$markdown_file) && file.exists(results$markdown_file)) {
   cat(sprintf("[Markdown] %s (%.1f KB)\n", results$markdown_file, info$size / 1024))
 }
 
+if (!is.null(results$simplified_word_file) && file.exists(results$simplified_word_file)) {
+  info <- file.info(results$simplified_word_file)
+  cat(sprintf("[Word-Simple] %s (%.1f KB)\n", results$simplified_word_file, info$size / 1024))
+}
+
+if (!is.null(results$simplified_markdown_file) && file.exists(results$simplified_markdown_file)) {
+  info <- file.info(results$simplified_markdown_file)
+  cat(sprintf("[Markdown-Simple] %s (%.1f KB)\n", results$simplified_markdown_file, info$size / 1024))
+}
+
 if (!is.null(digitization_file) && file.exists(digitization_file)) {
   info <- file.info(digitization_file)
   cat(sprintf("[Appendix] %s (%.1f KB)\n", digitization_file, info$size / 1024))

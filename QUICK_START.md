@@ -18,8 +18,14 @@ source("run_analysis.R")
 生成结果：
 - `output/tables/EMBRACE_Clinical_Standard_Tables.xlsx`
 - `output/tables/EMBRACE_Clinical_Standard_Guideline.docx`
+- `output/tables/EMBRACE_Clinical_Standard_Guideline_简化版.docx`
 - `output/tables/EMBRACE_SOP_Core_Text.md`
+- `output/tables/EMBRACE_SOP_Core_Text_简化版.md`
 - `output/tables/EMBRACE_Digitization_Appendix.xlsx`
+
+其中：
+- `EMBRACE_Clinical_Standard_Tables.xlsx` 包含 `计划审核记录模板` 与 `计划审核记录单_打印版`
+- `EMBRACE_Digitization_Appendix.xlsx` 包含 `直肠优先任务`
 
 ## 常用函数
 
