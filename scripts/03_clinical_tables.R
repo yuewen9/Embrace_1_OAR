@@ -418,26 +418,39 @@ create_clinical_standard_word <- function(output_dir = here::here("output", "tab
   ))
 
   doc <- add_paragraph_block(doc, "二、证据使用原则", c(
-    "1. SOP 主表仅采用作者明示值。",
+    "1. 本草案中的主表仅采用作者明示值。",
     "2. 不将观察值、作者模型值、情景预测值与项目数字化值混写为同一风险口径。",
     "3. 当文献未提供逐年表格时，不自行构造完整年度风险表。",
-    "4. 曲线数字化结果仅进入附录，待复核后使用。"
+    "4. 曲线数字化结果仅进入附录，待复核后再决定是否引用。"
   ))
 
-  doc <- add_table_block(doc, "三、主约束摘要", "供科室讨论时快速查看的主锚点。", make_sop_summary_sheet())
-  doc <- add_table_block(doc, "四、证据分层规则", "定义本工作簿中 author_observed / author_model / author_scenario 等标签。", make_evidence_rules_sheet())
-  doc <- add_table_block(doc, "五、直肠", "仅含作者明示证据。", make_authoritative_sheet(data$by_organ$rectum))
-  doc <- add_table_block(doc, "六、膀胱", "仅含作者明示证据。", make_authoritative_sheet(data$by_organ$bladder))
-  doc <- add_table_block(doc, "七、阴道", "仅含作者明示证据。", make_authoritative_sheet(data$by_organ$vagina))
-  doc <- add_table_block(doc, "八、胃肠道", "仅含作者明示情景预测和正文中明示的分层陈述。", make_authoritative_sheet(data$by_organ$gi))
-  doc <- add_table_block(doc, "九、终点定义", "当前仅保留本文献中直接可用的阴道狭窄分级定义。", make_endpoint_definition_sheet())
-  doc <- add_table_block(doc, "十、证据缺口", "以下内容不建议直接写入主表。", make_gap_sheet())
+  doc <- add_table_block(doc, "三、主约束摘要", "供科室讨论时快速查看的主锚点。以下内容应理解为当前证据支持下的建议性表述。", make_sop_summary_sheet())
+  doc <- add_paragraph_block(doc, "四、建议写入科室 SOP 的条款表述示例", c(
+    "1. 直肠 D2cm3 达到或超过 75 Gy 时，原则上不建议作为常规计划目标；如确因肿瘤控制需要接近或超过该范围，应在计划讨论中记录原因。",
+    "2. 直肠 D2cm3 低于 65 Gy 可作为优选计划方向，但仍应结合靶区覆盖、肿瘤退缩情况和其他 OAR 约束综合判断。",
+    "3. 膀胱 D2cm3 可先以 75 Gy 作为参考起点；当剂量升至 80 Gy 或以上时，建议单独审查膀胱炎、出血和 PRO 风险。",
+    "4. RV-RP 不高于 65 Gy 可作为 planning aim，不宜直接写成绝对禁止线。",
+    "5. 胃肠道部分建议采用情景化风险提示，不建议简单表述为单一 hard constraint。"
+  ))
+  doc <- add_table_block(doc, "五、证据分层规则", "定义本工作簿中 author_observed / author_model / author_scenario 等标签。", make_evidence_rules_sheet())
+  doc <- add_table_block(doc, "六、直肠", "仅含作者明示证据。", make_authoritative_sheet(data$by_organ$rectum))
+  doc <- add_table_block(doc, "七、膀胱", "仅含作者明示证据。", make_authoritative_sheet(data$by_organ$bladder))
+  doc <- add_table_block(doc, "八、阴道", "仅含作者明示证据。", make_authoritative_sheet(data$by_organ$vagina))
+  doc <- add_table_block(doc, "九、胃肠道", "仅含作者明示情景预测和正文中明示的分层陈述。", make_authoritative_sheet(data$by_organ$gi))
+  doc <- add_table_block(doc, "十、终点定义", "当前仅保留本文献中直接可用的阴道狭窄分级定义。", make_endpoint_definition_sheet())
+  doc <- add_table_block(doc, "十一、证据缺口", "以下内容不建议直接写入主表。", make_gap_sheet())
 
   if (nrow(data$digitization_queue) > 0) {
-    doc <- add_table_block(doc, "十一、数字化附录任务", "供后续补齐曲线数据时使用。", make_digitization_summary_sheet(data$digitization_queue))
+    doc <- add_table_block(doc, "十二、数字化附录任务", "供后续补齐曲线数据时使用。数字化结果应单列管理，不直接替代主表。", make_digitization_summary_sheet(data$digitization_queue))
   }
 
-  doc <- add_table_block(doc, "十二、参考文献信息", NULL, data$literature)
+  doc <- add_paragraph_block(doc, "十三、审核建议", c(
+    "1. 先由物理师与放疗医师共同确认主条款摘要是否符合本中心计划习惯。",
+    "2. 对拟采用的“原则上不建议”“可作为 planning aim”“建议单独审查”等措辞，需由科主任或质控负责人最后审定。",
+    "3. 完成审核后，再形成签发版制度文本。"
+  ))
+
+  doc <- add_table_block(doc, "十四、参考文献信息", NULL, data$literature)
 
   if (file.exists(tmp_out)) {
     unlink(tmp_out)
