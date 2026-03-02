@@ -19,6 +19,18 @@ suppressPackageStartupMessages({
 
 has_officer <- requireNamespace("officer", quietly = TRUE)
 
+format_gi_scenario_label <- function(label) {
+  dplyr::case_when(
+    label == "Low intensity" ~ "Low intensity (EBRT 45 Gy; Rectum D2cm3 60 Gy; Bowel D2cm3 50 Gy)",
+    label == "High intensity" ~ "High intensity (EBRT 50 Gy; Rectum D2cm3 70 Gy; Bowel D2cm3 70 Gy)",
+    label == "Low intensity / LN negative" ~ "Low intensity / LN negative (EBRT 45 Gy; Rectum D2cm3 60 Gy; Bowel D2cm3 50 Gy)",
+    label == "High intensity / LN negative" ~ "High intensity / LN negative (EBRT 50 Gy; Rectum D2cm3 70 Gy; Bowel D2cm3 70 Gy)",
+    label == "High intensity / LN positive" ~ "High intensity / LN positive (EBRT 50 Gy; Rectum D2cm3 70 Gy; Bowel D2cm3 70 Gy)",
+    label == "Very high intensity / LN positive" ~ "Very high intensity / LN positive (author-defined intensified LN positive scenario; see original Table 4)",
+    TRUE ~ label
+  )
+}
+
 load_data_for_clinical_tables <- function() {
   data_dir <- here::here("data", "processed")
   all_data <- readRDS(file.path(data_dir, "embrace_all_data.rds"))
@@ -90,8 +102,8 @@ make_sop_summary_sheet <- function() {
       "<=75 Gy reference starting point",
       "Bladder fistula KM not reported; only grouped crude incidence",
       "<=65 Gy planning aim",
-      "Low intensity",
-      "High intensity"
+      "Low intensity (EBRT 45 Gy; Rectum D2cm3 60 Gy; Bowel D2cm3 50 Gy)",
+      "High intensity (EBRT 50 Gy; Rectum D2cm3 70 Gy; Bowel D2cm3 70 Gy)"
     ),
     作者明示时间点 = c("3 years", "3 years + author model anchors", "4 years", "4 years / grouped incidence", "2 years", "5 years", "5 years"),
     终点 = c(
@@ -134,7 +146,7 @@ make_review_template_sheet <- function() {
       "记录 EQD2 数值，并标注是否接近或超过建议阈值。",
       "记录 EQD2 数值，并说明是否需要单独审查。",
       "记录 EQD2 数值，供阴道狭窄风险讨论使用。",
-      "如引用 GI low/high intensity 情景，需写明引用哪一类情景。",
+      "如引用 GI low/high intensity 情景，需写明情景名称及其对应的 EBRT 与 OAR 组合条件。",
       "填写“是/否”。",
       "列出未满足的器官、指标和终点风险提示。",
       "说明为何接受当前计划，尤其是肿瘤控制与器官风险之间的取舍。",
@@ -174,7 +186,7 @@ make_review_form_sheet <- function() {
       "记录EQD2数值并标注是否接近建议阈值",
       "记录EQD2数值并说明是否需单独审查",
       "记录EQD2数值",
-      "Low intensity / High intensity / 不适用",
+      "Low intensity（EBRT 45 Gy; Rectum D2cm3 60 Gy; Bowel D2cm3 50 Gy）/ High intensity（EBRT 50 Gy; Rectum D2cm3 70 Gy; Bowel D2cm3 70 Gy）/ 不适用",
       "是/否",
       "列出受影响器官、指标与终点",
       "说明肿瘤控制与器官风险的取舍",
@@ -258,6 +270,7 @@ make_authoritative_sheet <- function(df) {
   df %>%
     mutate(
       剂量或分组 = case_when(
+        organ == "GI" & !is.na(dose_group) ~ format_gi_scenario_label(dose_group),
         !is.na(dose_group) ~ dose_group,
         !is.na(dose_value_gy) & !is.na(dose_metric) ~ paste0(dose_metric, " = ", dose_value_gy, " Gy"),
         TRUE ~ "Whole cohort / not dose-grouped"

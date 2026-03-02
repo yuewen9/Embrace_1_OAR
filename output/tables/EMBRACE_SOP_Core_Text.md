@@ -1,6 +1,6 @@
 # EMBRACE 宫颈放疗 OAR 晚期毒性科室规范草案
 
-生成时间: 2026-03-02 20:35:04.028573
+生成时间: 2026-03-02 20:49:48.135269
 
 ## 一、目的
 本文件用于宫颈癌放疗中 EMBRACE 相关 OAR 晚期毒性证据整理，供科室 SOP 起草、讨论、审核与版本更新使用。
@@ -33,8 +33,8 @@
 - Bladder | Soft | <=75 Gy reference starting point | Cystitis G>=2 | 8% at 4y
 - Bladder | Observed caveat | Bladder fistula KM not reported; only grouped crude incidence | Fistula G>=2 | 0.3% / 2.0% / 1.4% by <80 / 80-85 / >85 Gy groups
 - Vagina | Soft | <=65 Gy planning aim | Stenosis G>=2 | 20% modeled at 65 Gy; whole cohort 21% at 2y
-- GI | Scenario | Low intensity | Pooled G>=3 and pooled G>=2 | 1.6% pooled G>=3; 17.3% pooled G>=2
-- GI | Scenario | High intensity | Pooled G>=3 and pooled G>=2 | 10.1% pooled G>=3; 28.0% pooled G>=2
+- GI | Scenario | Low intensity (EBRT 45 Gy; Rectum D2cm3 60 Gy; Bowel D2cm3 50 Gy) | Pooled G>=3 and pooled G>=2 | 1.6% pooled G>=3; 17.3% pooled G>=2
+- GI | Scenario | High intensity (EBRT 50 Gy; Rectum D2cm3 70 Gy; Bowel D2cm3 70 Gy) | Pooled G>=3 and pooled G>=2 | 10.1% pooled G>=3; 28.0% pooled G>=2
 
 ## 七、建议写入科室 SOP 的主条款草案
 1. 直肠
@@ -136,27 +136,27 @@ RV-RP 不高于 65 Gy 可作为 planning aim；建议注明 RV-RP 为 recto-vagi
   说明：Model-predicted probability
 
 ### 胃肠道
-- 终点：Pooled G>=3；分级：G>=3；统计口径：Scenario prediction；剂量/分组：Low intensity；作者明示风险：5y: 1.6%
+- 终点：Pooled G>=3；分级：G>=3；统计口径：Scenario prediction；剂量/分组：Low intensity (EBRT 45 Gy; Rectum D2cm3 60 Gy; Bowel D2cm3 50 Gy)；作者明示风险：5y: 1.6%
   说明：EBRT 45 Gy; Rectum D2cm3 60 Gy; Bowel D2cm3 50 Gy
-- 终点：Diarrhea；分级：G>=2；统计口径：Scenario prediction；剂量/分组：Low intensity；作者明示风险：5y: 6.9%
+- 终点：Diarrhea；分级：G>=2；统计口径：Scenario prediction；剂量/分组：Low intensity (EBRT 45 Gy; Rectum D2cm3 60 Gy; Bowel D2cm3 50 Gy)；作者明示风险：5y: 6.9%
   说明：5-year predicted risk
-- 终点：Proctitis；分级：G>=2；统计口径：Scenario prediction；剂量/分组：Low intensity；作者明示风险：5y: 3.9%
+- 终点：Proctitis；分级：G>=2；统计口径：Scenario prediction；剂量/分组：Low intensity (EBRT 45 Gy; Rectum D2cm3 60 Gy; Bowel D2cm3 50 Gy)；作者明示风险：5y: 3.9%
   说明：5-year predicted risk
-- 终点：Bleeding；分级：G>=2；统计口径：Scenario prediction；剂量/分组：Low intensity；作者明示风险：5y: 4.1%
+- 终点：Bleeding；分级：G>=2；统计口径：Scenario prediction；剂量/分组：Low intensity (EBRT 45 Gy; Rectum D2cm3 60 Gy; Bowel D2cm3 50 Gy)；作者明示风险：5y: 4.1%
   说明：5-year predicted risk
-- 终点：Flatulence；分级：G>=2；统计口径：Scenario prediction；剂量/分组：Low intensity；作者明示风险：5y: 4.6%
+- 终点：Flatulence；分级：G>=2；统计口径：Scenario prediction；剂量/分组：Low intensity (EBRT 45 Gy; Rectum D2cm3 60 Gy; Bowel D2cm3 50 Gy)；作者明示风险：5y: 4.6%
   说明：5-year predicted risk
-- 终点：Pooled G>=2；分级：G>=2；统计口径：Scenario prediction；剂量/分组：Low intensity；作者明示风险：5y: 17.3%
+- 终点：Pooled G>=2；分级：G>=2；统计口径：Scenario prediction；剂量/分组：Low intensity (EBRT 45 Gy; Rectum D2cm3 60 Gy; Bowel D2cm3 50 Gy)；作者明示风险：5y: 17.3%
   说明：5-year predicted risk
-- 终点：Pooled G>=3；分级：G>=3；统计口径：Scenario prediction；剂量/分组：High intensity；作者明示风险：5y: 10.1%
+- 终点：Pooled G>=3；分级：G>=3；统计口径：Scenario prediction；剂量/分组：High intensity (EBRT 50 Gy; Rectum D2cm3 70 Gy; Bowel D2cm3 70 Gy)；作者明示风险：5y: 10.1%
   说明：EBRT 50 Gy; Rectum D2cm3 70 Gy; Bowel D2cm3 70 Gy
-- 终点：Diarrhea；分级：G>=2；统计口径：Scenario prediction；剂量/分组：High intensity；作者明示风险：5y: 20.2%
+- 终点：Diarrhea；分级：G>=2；统计口径：Scenario prediction；剂量/分组：High intensity (EBRT 50 Gy; Rectum D2cm3 70 Gy; Bowel D2cm3 70 Gy)；作者明示风险：5y: 20.2%
   说明：5-year predicted risk
-- 终点：Proctitis；分级：G>=2；统计口径：Scenario prediction；剂量/分组：High intensity；作者明示风险：5y: 8%
+- 终点：Proctitis；分级：G>=2；统计口径：Scenario prediction；剂量/分组：High intensity (EBRT 50 Gy; Rectum D2cm3 70 Gy; Bowel D2cm3 70 Gy)；作者明示风险：5y: 8%
   说明：5-year predicted risk
-- 终点：Bleeding；分级：G>=2；统计口径：Scenario prediction；剂量/分组：High intensity；作者明示风险：5y: 8.6%
+- 终点：Bleeding；分级：G>=2；统计口径：Scenario prediction；剂量/分组：High intensity (EBRT 50 Gy; Rectum D2cm3 70 Gy; Bowel D2cm3 70 Gy)；作者明示风险：5y: 8.6%
   说明：5-year predicted risk
-- 终点：Pooled G>=2；分级：G>=2；统计口径：Scenario prediction；剂量/分组：High intensity；作者明示风险：5y: 28%
+- 终点：Pooled G>=2；分级：G>=2；统计口径：Scenario prediction；剂量/分组：High intensity (EBRT 50 Gy; Rectum D2cm3 70 Gy; Bowel D2cm3 70 Gy)；作者明示风险：5y: 28%
   说明：5-year predicted risk
 
 ## 十二、当前证据缺口

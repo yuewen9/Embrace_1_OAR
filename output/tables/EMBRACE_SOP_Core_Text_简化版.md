@@ -1,6 +1,6 @@
 # EMBRACE 宫颈放疗 OAR 晚期毒性科室规范草案（简化版）
 
-生成时间: 2026-03-02 20:35:04.390523
+生成时间: 2026-03-02 20:49:48.296401
 
 ## 一、使用说明
 本简化版用于病例讨论、计划审核和快速沟通，仅保留当前 SOP 草案中的主锚点和记录要点。
@@ -11,8 +11,8 @@
 - Bladder | <=75 Gy reference starting point | Cystitis G>=2 | 8% at 4y
 - Bladder | Bladder fistula KM not reported; only grouped crude incidence | Fistula G>=2 | 0.3% / 2.0% / 1.4% by <80 / 80-85 / >85 Gy groups
 - Vagina | <=65 Gy planning aim | Stenosis G>=2 | 20% modeled at 65 Gy; whole cohort 21% at 2y
-- GI | Low intensity | Pooled G>=3 and pooled G>=2 | 1.6% pooled G>=3; 17.3% pooled G>=2
-- GI | High intensity | Pooled G>=3 and pooled G>=2 | 10.1% pooled G>=3; 28.0% pooled G>=2
+- GI | Low intensity (EBRT 45 Gy; Rectum D2cm3 60 Gy; Bowel D2cm3 50 Gy) | Pooled G>=3 and pooled G>=2 | 1.6% pooled G>=3; 17.3% pooled G>=2
+- GI | High intensity (EBRT 50 Gy; Rectum D2cm3 70 Gy; Bowel D2cm3 70 Gy) | Pooled G>=3 and pooled G>=2 | 10.1% pooled G>=3; 28.0% pooled G>=2
 
 ## 三、审核要点
 1. 直肠 D2cm3 达到或超过 75 Gy 时，原则上不建议作为常规计划目标。
