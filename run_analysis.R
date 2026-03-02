@@ -2,8 +2,8 @@
 # EMBRACE 器官毒性数据分析 - 主运行脚本 (v0.0.2)
 # ==============================================================================
 # v0.0.2 changes:
-# 1. Only runs the author-evidence import and SOP table generation flow
-# 2. Does not auto-run legacy cleanup/visualization scripts that mix evidence layers
+# 1. Runs author-evidence import, digitization appendix setup and SOP table generation
+# 2. Does not auto-run legacy cleanup/visualization scripts
 # ==============================================================================
 
 cat("\n")
@@ -17,18 +17,23 @@ start_time <- Sys.time()
 dir.create("data/processed", recursive = TRUE, showWarnings = FALSE)
 dir.create("output/tables", recursive = TRUE, showWarnings = FALSE)
 
-cat("[1/3] Importing author-reported evidence...\n")
+cat("[1/4] Importing author-reported evidence...\n")
 source("scripts/01_data_import.R")
 imported_data <- main_import_all()
 save_imported_data(imported_data)
 cat("Completed data import\n\n")
 
-cat("[2/3] Generating SOP tables...\n")
+cat("[2/4] Building digitization appendix templates...\n")
+source("scripts/05_digitization_appendix.R")
+digitization_file <- main_build_digitization_appendix()
+cat("Completed digitization appendix setup\n\n")
+
+cat("[3/4] Generating SOP tables...\n")
 source("scripts/03_clinical_tables.R")
 results <- main_generate_clinical_tables()
 cat("Completed SOP table generation\n\n")
 
-cat("[3/3] Loading utility helpers...\n")
+cat("[4/4] Loading utility helpers...\n")
 source("scripts/99_utils.R")
 cat("Utility helpers loaded\n\n")
 
@@ -47,7 +52,13 @@ if (!is.null(results$word_file) && file.exists(results$word_file)) {
   cat(sprintf("[Word]  %s (%.1f KB)\n", results$word_file, info$size / 1024))
 }
 
+if (!is.null(digitization_file) && file.exists(digitization_file)) {
+  info <- file.info(digitization_file)
+  cat(sprintf("[Appendix] %s (%.1f KB)\n", digitization_file, info$size / 1024))
+}
+
 cat("\nCore rules for v0.0.2:\n")
 cat("- SOP main table uses author-reported values only\n")
 cat("- KM, prevalence, author model and scenario prediction are separated\n")
+cat("- Digitization tasks are queued separately in the appendix\n")
 cat("- Legacy visualization outputs are not refreshed by this script\n\n")

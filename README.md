@@ -2,7 +2,7 @@
 
 ## 项目概述
 
-本项目用于整理 EMBRACE 研究中四个关键器官的晚期毒性剂量-效应证据，并生成适合科室 SOP 使用的主表。
+本项目用于整理 EMBRACE 研究中四个关键器官的晚期毒性剂量-效应证据，并生成适合科室 SOP 使用的主表与附录。
 
 当前工作分为两个版本层级：
 - `v0.0.1`：原始项目快照，保留旧版脚本和旧版输出
@@ -13,7 +13,15 @@
 - SOP 主表只使用作者明示的数值
 - 不把 `KM/actuarial`、`prevalence`、作者模型值、情景预测值混成同一类年度风险
 - 缺失的年度数值不做项目内插，不伪造“完整 2-5 年表”
-- 需要曲线数字化的数据单独作为后续工作，不进入当前主表
+- 需要曲线数字化的数据进入独立附录，不进入当前主表
+
+## 当前文件角色
+
+- `scripts/01_data_import.R`: 作者明示证据结构化导入
+- `scripts/03_clinical_tables.R`: SOP 主表生成
+- `scripts/05_digitization_appendix.R`: 数字化附录模板生成
+- `scripts/02_table_cleanup.R`: legacy，已停用
+- `scripts/04_visualization.R`: legacy，已停用
 
 ## 数据来源
 
@@ -30,15 +38,19 @@
 |------|------|
 | `output/tables/EMBRACE_Clinical_Standard_Tables.xlsx` | SOP 主工作簿 |
 | `output/tables/EMBRACE_Clinical_Standard_Guideline.docx` | Word 版 SOP 草案 |
+| `output/tables/EMBRACE_Digitization_Appendix.xlsx` | 曲线数字化附录模板 |
 | `data/processed/embrace_all_data.rds` | 结构化证据数据 |
+| `data/processed/digitization_queue.csv` | 数字化任务清单 |
 
 Excel 主工作簿包含：
-- 文献信息
-- 证据分层规则
+- 封面
 - SOP 主表摘要
+- 证据分层规则
 - 四个器官的作者明示表
 - 终点定义
 - 证据缺口
+- 数字化任务摘要
+- 文献信息
 
 ## 使用方法
 
@@ -61,6 +73,13 @@ save_imported_data(imported_data)
 ```r
 source("scripts/03_clinical_tables.R")
 main_generate_clinical_tables()
+```
+
+### 仅生成数字化附录模板
+
+```r
+source("scripts/05_digitization_appendix.R")
+main_build_digitization_appendix()
 ```
 
 ## 工具函数

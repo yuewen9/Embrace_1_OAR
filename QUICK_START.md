@@ -5,6 +5,7 @@
 当前版本面向科室 SOP：
 - 只使用作者明示值
 - 分开呈现观察值、作者模型值和情景预测值
+- 建立独立的数字化附录任务队列
 - 不再提供项目自拟风险预测
 
 ## 一键运行
@@ -16,6 +17,7 @@ source("run_analysis.R")
 生成结果：
 - `output/tables/EMBRACE_Clinical_Standard_Tables.xlsx`
 - `output/tables/EMBRACE_Clinical_Standard_Guideline.docx`
+- `output/tables/EMBRACE_Digitization_Appendix.xlsx`
 
 ## 常用函数
 
@@ -44,6 +46,14 @@ evaluate_planned_dose("Vagina", 65, "RV-RP")
 | Bladder | 4y actuarial + 4y PRO |
 | Vagina | 2y actuarial + 2y 模型锚点 |
 | GI | 5y 情景预测 |
+
+## legacy 脚本说明
+
+以下脚本保留但不再用于正式输出：
+- `scripts/02_table_cleanup.R`
+- `scripts/04_visualization.R`
+
+原因：旧版逻辑混合了不同证据层。
 
 ## 不再推荐的旧用法
 
