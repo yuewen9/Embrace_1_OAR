@@ -1,6 +1,6 @@
 # EMBRACE 宫颈放疗 OAR 晚期毒性科室规范草案
 
-生成时间: 2026-03-02 21:57:13.487659
+生成时间: 2026-03-02 22:01:07.075741
 
 ## 一、目的
 本文件用于宫颈癌放疗中 EMBRACE 相关 OAR 晚期毒性证据整理，供科室 SOP 起草、讨论、审核与版本更新使用。
@@ -177,7 +177,13 @@ RV-RP 不高于 65 Gy 可作为 planning aim；建议注明 RV-RP 为 recto-vagi
 1. 本草案用于科室内部讨论与版本演进，未经理疗科或院内正式审定前，不作为外部发布文本。
 2. 新增文献、完成曲线数字化或调整本中心计划策略时，应以版本更新方式修订本文件。
 
-## 十五、审核与更新建议
+## 十五、附录：GI specific vs pooled toxicity risk 定义
+1. Specific toxicity risk：作者针对单一终点分别报告的风险，如 diarrhea G>=2、proctitis G>=2、bleeding G>=2、flatulence G>=2。
+2. Pooled toxicity risk：作者定义的 pooled/composite 终点风险，如 pooled G>=2、pooled G>=3，反映总体 GI 风险，不等于单项终点风险的算术和。
+3. 解释规则：报告单一终点时按 specific toxicity risk 解释；报告 pooled 终点时按总体风险解释，不互相替代。
+4. 参考文献：Spampinato S, Fokdal LU, Potter R, et al. Int J Radiat Oncol Biol Phys. 2022;112:178-188；National Cancer Institute. CTCAE v3.0. Published August 9, 2006.
+
+## 十六、审核与更新建议
 1. 先由物理师与放疗医师共同确认主条款摘要是否符合本中心计划习惯。
 2. 再决定是否启动 Rectum、Vagina 等曲线数字化补充工作。
 3. 经科室审核后，再形成最终中文版 SOP 条文与签发版文档。

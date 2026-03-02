@@ -274,6 +274,27 @@ make_endpoint_definition_sheet <- function() {
   )
 }
 
+make_gi_specific_vs_pooled_definition_sheet <- function() {
+  tibble(
+    类别 = c(
+      "Specific toxicity risk",
+      "Pooled toxicity risk",
+      "解释规则",
+      "解释规则",
+      "参考文献",
+      "参考文献"
+    ),
+    定义或内容 = c(
+      "作者针对单一明确终点分别报告的风险，如 diarrhea G>=2、proctitis G>=2、bleeding G>=2、flatulence G>=2。",
+      "作者定义的 pooled/composite 终点风险，如 pooled G>=2、pooled G>=3，反映总体 GI 风险，不等于单项终点风险的算术和。",
+      "报告单一终点时，按 specific toxicity risk 解释，不用 pooled 风险替代。",
+      "报告 pooled G>=2 或 pooled G>=3 时，按总体风险解释，不用单项终点之和替代。",
+      "Spampinato S, Fokdal LU, Potter R, et al. Int J Radiat Oncol Biol Phys. 2022;112:178-188.",
+      "National Cancer Institute. Common Terminology Criteria for Adverse Events (CTCAE) v3.0. Published August 9, 2006."
+    )
+  )
+}
+
 make_digitization_summary_sheet <- function(digitization_queue) {
   if (nrow(digitization_queue) == 0) {
     return(tibble(状态 = "Digitization appendix not built yet"))
@@ -939,7 +960,13 @@ create_sop_core_markdown <- function(output_dir = here::here("output", "tables")
     "1. 本草案用于科室内部讨论与版本演进，未经理疗科或院内正式审定前，不作为外部发布文本。",
     "2. 新增文献、完成曲线数字化或调整本中心计划策略时，应以版本更新方式修订本文件。",
     "",
-    "## 十五、审核与更新建议",
+    "## 十五、附录：GI specific vs pooled toxicity risk 定义",
+    "1. Specific toxicity risk：作者针对单一终点分别报告的风险，如 diarrhea G>=2、proctitis G>=2、bleeding G>=2、flatulence G>=2。",
+    "2. Pooled toxicity risk：作者定义的 pooled/composite 终点风险，如 pooled G>=2、pooled G>=3，反映总体 GI 风险，不等于单项终点风险的算术和。",
+    "3. 解释规则：报告单一终点时按 specific toxicity risk 解释；报告 pooled 终点时按总体风险解释，不互相替代。",
+    "4. 参考文献：Spampinato S, Fokdal LU, Potter R, et al. Int J Radiat Oncol Biol Phys. 2022;112:178-188；National Cancer Institute. CTCAE v3.0. Published August 9, 2006.",
+    "",
+    "## 十六、审核与更新建议",
     "1. 先由物理师与放疗医师共同确认主条款摘要是否符合本中心计划习惯。",
     "2. 再决定是否启动 Rectum、Vagina 等曲线数字化补充工作。",
     "3. 经科室审核后，再形成最终中文版 SOP 条文与签发版文档。",
@@ -1040,14 +1067,16 @@ create_clinical_standard_word <- function(output_dir = here::here("output", "tab
     doc <- add_table_block(doc, "十七、数字化附录任务", "供后续补齐曲线数据时使用。数字化结果应单列管理，不直接替代主表。", make_digitization_summary_sheet(data$digitization_queue))
   }
 
-  doc <- add_paragraph_block(doc, "十八、附则与审核建议", c(
+  doc <- add_table_block(doc, "十八、附录：GI specific vs pooled toxicity risk 定义", "用于区分 GI 单项终点风险与 pooled/composite 总体风险。", make_gi_specific_vs_pooled_definition_sheet())
+
+  doc <- add_paragraph_block(doc, "十九、附则与审核建议", c(
     "1. 本草案用于科室内部讨论与版本演进，未经理疗科或院内正式审定前，不作为外部发布文本。",
     "2. 先由物理师与放疗医师共同确认主条款摘要是否符合本中心计划习惯。",
     "3. 对拟采用的“原则上不建议”“可作为 planning aim”“建议单独审查”等措辞，需由科主任或质控负责人最后审定。",
     "4. 完成审核后，再形成签发版制度文本。"
   ))
 
-  doc <- add_table_block(doc, "十九、参考文献信息", NULL, data$literature)
+  doc <- add_table_block(doc, "二十、参考文献信息", NULL, data$literature)
 
   if (file.exists(tmp_out)) {
     unlink(tmp_out)
