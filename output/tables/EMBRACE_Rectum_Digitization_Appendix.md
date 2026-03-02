@@ -1,0 +1,114 @@
+# EMBRACE Rectum 2-5年数字化附录表
+
+生成时间: 2026-03-02 20:35:03.615073
+
+## 一、使用说明
+1. 本附录为基于已发表曲线的二次数字化结果，仅用于方法学附录、内部讨论和后续 QA。
+2. 其中 3 年数值优先以作者图下表格锚定；2/4/5 年为图上近似提取，需在正式引用前复核。
+3. Stenosis 仅按 whole-cohort actuarial trend 呈现，不扩展为论文未提供的剂量分组结果。
+
+## 二、Rectum 数字化结果
+- R-03 | Overall rectal morbidity | G2-4 | <55 Gy | 2y | 1.5% | digitized KM annual risk | preliminary_digitized
+- R-03 | Overall rectal morbidity | G2-4 | 55-60 Gy | 2y | 2% | digitized KM annual risk | preliminary_digitized
+- R-03 | Overall rectal morbidity | G2-4 | 60-65 Gy | 2y | 6% | digitized KM annual risk | preliminary_digitized
+- R-03 | Overall rectal morbidity | G2-4 | 65-70 Gy | 2y | 8% | digitized KM annual risk | preliminary_digitized
+- R-03 | Overall rectal morbidity | G2-4 | 70-75 Gy | 2y | 14% | digitized KM annual risk | preliminary_digitized
+- R-03 | Overall rectal morbidity | G2-4 | >=75 Gy | 2y | 16% | digitized KM annual risk | preliminary_digitized
+- R-03 | Overall rectal morbidity | G2-4 | <55 Gy | 3y | 3.5% | digitized KM annual risk | table_anchor_confirmed
+- R-03 | Overall rectal morbidity | G2-4 | 55-60 Gy | 3y | 7.9% | digitized KM annual risk | table_anchor_confirmed
+- R-03 | Overall rectal morbidity | G2-4 | 60-65 Gy | 3y | 8.6% | digitized KM annual risk | table_anchor_confirmed
+- R-03 | Overall rectal morbidity | G2-4 | 65-70 Gy | 3y | 15.1% | digitized KM annual risk | table_anchor_confirmed
+- R-03 | Overall rectal morbidity | G2-4 | 70-75 Gy | 3y | 18% | digitized KM annual risk | table_anchor_confirmed
+- R-03 | Overall rectal morbidity | G2-4 | >=75 Gy | 3y | 26% | digitized KM annual risk | table_anchor_confirmed
+- R-03 | Overall rectal morbidity | G2-4 | <55 Gy | 4y | 3.5% | digitized KM annual risk | preliminary_digitized
+- R-03 | Overall rectal morbidity | G2-4 | 55-60 Gy | 4y | 8% | digitized KM annual risk | preliminary_digitized
+- R-03 | Overall rectal morbidity | G2-4 | 60-65 Gy | 4y | 11% | digitized KM annual risk | preliminary_digitized
+- R-03 | Overall rectal morbidity | G2-4 | 65-70 Gy | 4y | 17.5% | digitized KM annual risk | preliminary_digitized
+- R-03 | Overall rectal morbidity | G2-4 | 70-75 Gy | 4y | 18% | digitized KM annual risk | preliminary_digitized
+- R-03 | Overall rectal morbidity | G2-4 | >=75 Gy | 4y | 26% | digitized KM annual risk | preliminary_digitized
+- R-03 | Overall rectal morbidity | G2-4 | <55 Gy | 5y | 3.5% | digitized KM annual risk | preliminary_digitized
+- R-03 | Overall rectal morbidity | G2-4 | 55-60 Gy | 5y | 8% | digitized KM annual risk | preliminary_digitized
+- R-03 | Overall rectal morbidity | G2-4 | 60-65 Gy | 5y | 13.5% | digitized KM annual risk | preliminary_digitized
+- R-03 | Overall rectal morbidity | G2-4 | 65-70 Gy | 5y | 17.5% | digitized KM annual risk | preliminary_digitized
+- R-03 | Overall rectal morbidity | G2-4 | 70-75 Gy | 5y | 18% | digitized KM annual risk | preliminary_digitized
+- R-03 | Overall rectal morbidity | G2-4 | >=75 Gy | 5y | 26% | digitized KM annual risk | preliminary_digitized
+- R-02 | Proctitis | G2-4 | <55 Gy | 2y | 1% | digitized KM annual risk | preliminary_digitized
+- R-02 | Proctitis | G2-4 | 55-60 Gy | 2y | 1.8% | digitized KM annual risk | preliminary_digitized
+- R-02 | Proctitis | G2-4 | 60-65 Gy | 2y | 2.8% | digitized KM annual risk | preliminary_digitized
+- R-02 | Proctitis | G2-4 | 65-70 Gy | 2y | 5% | digitized KM annual risk | preliminary_digitized
+- R-02 | Proctitis | G2-4 | 70-75 Gy | 2y | 8.3% | digitized KM annual risk | preliminary_digitized
+- R-02 | Proctitis | G2-4 | >=75 Gy | 2y | 8.3% | digitized KM annual risk | preliminary_digitized
+- R-02 | Proctitis | G2-4 | <55 Gy | 3y | 3.5% | digitized KM annual risk | table_anchor_confirmed
+- R-02 | Proctitis | G2-4 | 55-60 Gy | 3y | 3.4% | digitized KM annual risk | table_anchor_confirmed
+- R-02 | Proctitis | G2-4 | 60-65 Gy | 3y | 4.6% | digitized KM annual risk | table_anchor_confirmed
+- R-02 | Proctitis | G2-4 | 65-70 Gy | 3y | 8.3% | digitized KM annual risk | table_anchor_confirmed
+- R-02 | Proctitis | G2-4 | 70-75 Gy | 3y | 10.3% | digitized KM annual risk | table_anchor_confirmed
+- R-02 | Proctitis | G2-4 | >=75 Gy | 3y | 14.3% | digitized KM annual risk | table_anchor_confirmed
+- R-02 | Proctitis | G2-4 | <55 Gy | 4y | 3.5% | digitized KM annual risk | preliminary_digitized
+- R-02 | Proctitis | G2-4 | 55-60 Gy | 4y | 3.5% | digitized KM annual risk | preliminary_digitized
+- R-02 | Proctitis | G2-4 | 60-65 Gy | 4y | 5.2% | digitized KM annual risk | preliminary_digitized
+- R-02 | Proctitis | G2-4 | 65-70 Gy | 4y | 12.8% | digitized KM annual risk | preliminary_digitized
+- R-02 | Proctitis | G2-4 | 70-75 Gy | 4y | 10.3% | digitized KM annual risk | preliminary_digitized
+- R-02 | Proctitis | G2-4 | >=75 Gy | 4y | 14.3% | digitized KM annual risk | preliminary_digitized
+- R-02 | Proctitis | G2-4 | <55 Gy | 5y | 3.5% | digitized KM annual risk | preliminary_digitized
+- R-02 | Proctitis | G2-4 | 55-60 Gy | 5y | 3.5% | digitized KM annual risk | preliminary_digitized
+- R-02 | Proctitis | G2-4 | 60-65 Gy | 5y | 5.2% | digitized KM annual risk | preliminary_digitized
+- R-02 | Proctitis | G2-4 | 65-70 Gy | 5y | 12.8% | digitized KM annual risk | preliminary_digitized
+- R-02 | Proctitis | G2-4 | 70-75 Gy | 5y | 10.3% | digitized KM annual risk | preliminary_digitized
+- R-02 | Proctitis | G2-4 | >=75 Gy | 5y | 14.3% | digitized KM annual risk | preliminary_digitized
+- R-01 | Bleeding | G2-4 | <55 Gy | 2y | 0.8% | digitized KM annual risk | preliminary_digitized
+- R-01 | Bleeding | G2-4 | 55-60 Gy | 2y | 1% | digitized KM annual risk | preliminary_digitized
+- R-01 | Bleeding | G2-4 | 60-65 Gy | 2y | 2.5% | digitized KM annual risk | preliminary_digitized
+- R-01 | Bleeding | G2-4 | 65-70 Gy | 2y | 3.8% | digitized KM annual risk | preliminary_digitized
+- R-01 | Bleeding | G2-4 | 70-75 Gy | 2y | 12.8% | digitized KM annual risk | preliminary_digitized
+- R-01 | Bleeding | G2-4 | >=75 Gy | 2y | 11.8% | digitized KM annual risk | preliminary_digitized
+- R-01 | Bleeding | G2-4 | <55 Gy | 3y | 0.9% | digitized KM annual risk | table_anchor_confirmed
+- R-01 | Bleeding | G2-4 | 55-60 Gy | 3y | 3.1% | digitized KM annual risk | table_anchor_confirmed
+- R-01 | Bleeding | G2-4 | 60-65 Gy | 3y | 5.2% | digitized KM annual risk | table_anchor_confirmed
+- R-01 | Bleeding | G2-4 | 65-70 Gy | 3y | 6.3% | digitized KM annual risk | table_anchor_confirmed
+- R-01 | Bleeding | G2-4 | 70-75 Gy | 3y | 12.8% | digitized KM annual risk | table_anchor_confirmed
+- R-01 | Bleeding | G2-4 | >=75 Gy | 3y | 11.8% | digitized KM annual risk | table_anchor_confirmed
+- R-01 | Bleeding | G2-4 | <55 Gy | 4y | 0.9% | digitized KM annual risk | preliminary_digitized
+- R-01 | Bleeding | G2-4 | 55-60 Gy | 4y | 3.1% | digitized KM annual risk | preliminary_digitized
+- R-01 | Bleeding | G2-4 | 60-65 Gy | 4y | 8.8% | digitized KM annual risk | preliminary_digitized
+- R-01 | Bleeding | G2-4 | 65-70 Gy | 4y | 6.3% | digitized KM annual risk | preliminary_digitized
+- R-01 | Bleeding | G2-4 | 70-75 Gy | 4y | 20.2% | digitized KM annual risk | preliminary_digitized
+- R-01 | Bleeding | G2-4 | >=75 Gy | 4y | 11.8% | digitized KM annual risk | preliminary_digitized
+- R-01 | Bleeding | G2-4 | <55 Gy | 5y | 0.9% | digitized KM annual risk | preliminary_digitized
+- R-01 | Bleeding | G2-4 | 55-60 Gy | 5y | 9.2% | digitized KM annual risk | preliminary_digitized
+- R-01 | Bleeding | G2-4 | 60-65 Gy | 5y | 12.5% | digitized KM annual risk | preliminary_digitized
+- R-01 | Bleeding | G2-4 | 65-70 Gy | 5y | 6.3% | digitized KM annual risk | preliminary_digitized
+- R-01 | Bleeding | G2-4 | 70-75 Gy | 5y | 20.2% | digitized KM annual risk | preliminary_digitized
+- R-01 | Bleeding | G2-4 | >=75 Gy | 5y | 11.8% | digitized KM annual risk | preliminary_digitized
+- R-04 | Fistula | G2-4 | <55 Gy | 2y | 0% | digitized KM annual risk | preliminary_digitized
+- R-04 | Fistula | G2-4 | 55-60 Gy | 2y | 0% | digitized KM annual risk | preliminary_digitized
+- R-04 | Fistula | G2-4 | 60-65 Gy | 2y | 0% | digitized KM annual risk | preliminary_digitized
+- R-04 | Fistula | G2-4 | 65-70 Gy | 2y | 1.2% | digitized KM annual risk | preliminary_digitized
+- R-04 | Fistula | G2-4 | 70-75 Gy | 2y | 0.9% | digitized KM annual risk | preliminary_digitized
+- R-04 | Fistula | G2-4 | >=75 Gy | 2y | 7.8% | digitized KM annual risk | preliminary_digitized
+- R-04 | Fistula | G2-4 | <55 Gy | 3y | 0% | digitized KM annual risk | table_anchor_confirmed
+- R-04 | Fistula | G2-4 | 55-60 Gy | 3y | 0.9% | digitized KM annual risk | table_anchor_confirmed
+- R-04 | Fistula | G2-4 | 60-65 Gy | 3y | 0% | digitized KM annual risk | table_anchor_confirmed
+- R-04 | Fistula | G2-4 | 65-70 Gy | 3y | 2.7% | digitized KM annual risk | table_anchor_confirmed
+- R-04 | Fistula | G2-4 | 70-75 Gy | 3y | 1.2% | digitized KM annual risk | table_anchor_confirmed
+- R-04 | Fistula | G2-4 | >=75 Gy | 3y | 12.5% | digitized KM annual risk | table_anchor_confirmed
+- R-04 | Fistula | G2-4 | <55 Gy | 4y | 0% | digitized KM annual risk | preliminary_digitized
+- R-04 | Fistula | G2-4 | 55-60 Gy | 4y | 0.9% | digitized KM annual risk | preliminary_digitized
+- R-04 | Fistula | G2-4 | 60-65 Gy | 4y | 1% | digitized KM annual risk | preliminary_digitized
+- R-04 | Fistula | G2-4 | 65-70 Gy | 4y | 2.7% | digitized KM annual risk | preliminary_digitized
+- R-04 | Fistula | G2-4 | 70-75 Gy | 4y | 2.7% | digitized KM annual risk | preliminary_digitized
+- R-04 | Fistula | G2-4 | >=75 Gy | 4y | 12.5% | digitized KM annual risk | preliminary_digitized
+- R-04 | Fistula | G2-4 | <55 Gy | 5y | 0% | digitized KM annual risk | preliminary_digitized
+- R-04 | Fistula | G2-4 | 55-60 Gy | 5y | 0.9% | digitized KM annual risk | preliminary_digitized
+- R-04 | Fistula | G2-4 | 60-65 Gy | 5y | 1% | digitized KM annual risk | preliminary_digitized
+- R-04 | Fistula | G2-4 | 65-70 Gy | 5y | 2.7% | digitized KM annual risk | preliminary_digitized
+- R-04 | Fistula | G2-4 | 70-75 Gy | 5y | 2.7% | digitized KM annual risk | preliminary_digitized
+- R-04 | Fistula | G2-4 | >=75 Gy | 5y | 12.5% | digitized KM annual risk | preliminary_digitized
+- R-05 | Stenosis (whole cohort) | G1-4 | Whole cohort | 2y | 1.2% | digitized whole-cohort actuarial trend | preliminary_digitized
+- R-05 | Stenosis (whole cohort) | G1-4 | Whole cohort | 3y | 1.7% | digitized whole-cohort actuarial trend | table_anchor_confirmed
+- R-05 | Stenosis (whole cohort) | G1-4 | Whole cohort | 4y | 1.7% | digitized whole-cohort actuarial trend | preliminary_digitized
+- R-05 | Stenosis (whole cohort) | G1-4 | Whole cohort | 5y | 1.7% | digitized whole-cohort actuarial trend | preliminary_digitized
+- R-05 | Stenosis (whole cohort) | G2-4 | Whole cohort | 2y | 0.6% | digitized whole-cohort actuarial trend | preliminary_digitized
+- R-05 | Stenosis (whole cohort) | G2-4 | Whole cohort | 3y | 0.9% | digitized whole-cohort actuarial trend | table_anchor_confirmed
+- R-05 | Stenosis (whole cohort) | G2-4 | Whole cohort | 4y | 0.9% | digitized whole-cohort actuarial trend | preliminary_digitized
+- R-05 | Stenosis (whole cohort) | G2-4 | Whole cohort | 5y | 0.9% | digitized whole-cohort actuarial trend | preliminary_digitized

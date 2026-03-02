@@ -301,6 +301,45 @@ create_rectum_appendix_table <- function(captured_results) {
     )
 }
 
+create_rectum_appendix_markdown <- function(captured_results, output_dir = here::here("output", "tables")) {
+  fs::dir_create(output_dir, recurse = TRUE)
+  rectum <- create_rectum_appendix_table(captured_results)
+
+  lines <- c(
+    "# EMBRACE Rectum 2-5年数字化附录表",
+    "",
+    paste0("生成时间: ", Sys.time()),
+    "",
+    "## 一、使用说明",
+    "1. 本附录为基于已发表曲线的二次数字化结果，仅用于方法学附录、内部讨论和后续 QA。",
+    "2. 其中 3 年数值优先以作者图下表格锚定；2/4/5 年为图上近似提取，需在正式引用前复核。",
+    "3. Stenosis 仅按 whole-cohort actuarial trend 呈现，不扩展为论文未提供的剂量分组结果。",
+    "",
+    "## 二、Rectum 数字化结果"
+  )
+
+  for (i in seq_len(nrow(rectum))) {
+    row <- rectum[i, ]
+    lines <- c(
+      lines,
+      paste0(
+        "- ", row$任务编号,
+        " | ", row$终点,
+        " | ", row$分级,
+        " | ", row$剂量分组,
+        " | ", row$年份,
+        " | ", row$提取风险百分比, "%",
+        " | ", row$统计口径,
+        " | ", row$QA状态
+      )
+    )
+  }
+
+  out <- file.path(output_dir, "EMBRACE_Rectum_Digitization_Appendix.md")
+  writeLines(lines, out, useBytes = TRUE)
+  out
+}
+
 create_digitization_rules <- function() {
   tibble(
     rule = c(
@@ -357,6 +396,8 @@ create_digitization_appendix_excel <- function(output_dir = here::here("output",
   setColWidths(rectum_wb, "Rectum_2to5y", cols = 1:ncol(rectum_sheet), widths = "auto")
   freezePane(rectum_wb, "Rectum_2to5y", firstActiveRow = 2)
   saveWorkbook(rectum_wb, rectum_out, overwrite = TRUE)
+
+  create_rectum_appendix_markdown(captured_results, output_dir)
 
   out
 }
