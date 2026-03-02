@@ -631,6 +631,72 @@ create_rectum_meeting_outline_markdown <- function(output_dir = here::here("outp
   out
 }
 
+create_bladder_briefing_markdown <- function(output_dir = here::here("output", "tables")) {
+  fs::dir_create(output_dir, recurse = TRUE)
+
+  lines <- c(
+    "# EMBRACE Bladder 科室汇报摘要",
+    "",
+    paste0("生成时间: ", Sys.time()),
+    "",
+    "## 一、汇报目的",
+    "本摘要用于科室讨论 EMBRACE 膀胱晚期毒性证据在本中心 SOP 中的写法与使用边界。",
+    "",
+    "## 二、核心结论",
+    "1. Bladder D2cm3 可先以 75 Gy 作为参考起点，不建议直接写成绝对硬阈值。",
+    "2. 当 Bladder D2cm3 升至 80 Gy 或以上时，建议单独审查 cystitis、bleeding 与 PRO 风险变化。",
+    "3. Fistula 在该文中仅报告 grouped crude incidence，未提供 KM；不宜与 4 年 actuarial 风险混写。",
+    "",
+    "## 三、建议在汇报中直接展示的数字",
+    "- Cystitis G>=2：4y actuarial estimate = 8% at 75 Gy；13% at 80 Gy",
+    "- Bleeding G>=2：4y actuarial estimate = 1.5% at 75 Gy；7.5% at 90 Gy",
+    "- Fistula G>=2：grouped crude incidence = 0.3% (<80 Gy), 2.0% (80-85 Gy), 1.4% (>85 Gy)",
+    "- PRO：very much pain = 5% at 75 Gy, 15% at >85 Gy；very much difficulty voiding = 3% at 75 Gy, 11% at >85 Gy",
+    "",
+    "## 四、建议科室确认的点",
+    "1. 是否接受将 75 Gy 写为参考起点，而不是硬约束。",
+    "2. 是否将 80 Gy 作为膀胱单独审查的触发线。",
+    "3. 是否同意将 fistula 保留为 grouped crude incidence 描述，不与 cystitis/bleeding 的 4 年 actuarial 风险并列解释。",
+    ""
+  )
+
+  out <- file.path(output_dir, "EMBRACE_Bladder_Briefing.md")
+  writeLines(lines, out, useBytes = TRUE)
+  out
+}
+
+create_bladder_meeting_outline_markdown <- function(output_dir = here::here("output", "tables")) {
+  fs::dir_create(output_dir, recurse = TRUE)
+
+  lines <- c(
+    "# EMBRACE Bladder 会议提纲（一页版）",
+    "",
+    paste0("生成时间: ", Sys.time()),
+    "",
+    "## 1. 会议结论建议",
+    "- Bladder D2cm3 可先以 75 Gy 作为参考起点，不写成绝对硬阈值。",
+    "- 当 D2cm3 达 80 Gy 或以上时，建议单独审查膀胱相关毒性与 PRO。",
+    "",
+    "## 2. 建议直接展示的数字",
+    "- Cystitis G>=2：4y = 8% at 75 Gy；13% at 80 Gy",
+    "- Bleeding G>=2：4y = 1.5% at 75 Gy；7.5% at 90 Gy",
+    "- Fistula G>=2：0.3% (<80 Gy), 2.0% (80-85 Gy), 1.4% (>85 Gy)，仅为 grouped crude incidence",
+    "",
+    "## 3. 风险边界提醒",
+    "- 本文对 cystitis 和 bleeding 给的是 4 年 actuarial estimate。",
+    "- Fistula 因事件稀少未报告 KM，不应与 actuarial 风险混写。",
+    "",
+    "## 4. 需要科室表决的事项",
+    "- 是否接受将 75 Gy 作为参考起点。",
+    "- 是否接受将 80 Gy 作为单独审查触发线。",
+    ""
+  )
+
+  out <- file.path(output_dir, "EMBRACE_Bladder_Meeting_Outline.md")
+  writeLines(lines, out, useBytes = TRUE)
+  out
+}
+
 create_sop_simplified_markdown <- function(output_dir = here::here("output", "tables")) {
   fs::dir_create(output_dir, recurse = TRUE)
   summary_df <- make_sop_summary_sheet()
@@ -1327,6 +1393,100 @@ create_rectum_meeting_outline_word <- function(output_dir = here::here("output",
   out
 }
 
+create_bladder_briefing_word <- function(output_dir = here::here("output", "tables")) {
+  if (!has_officer) {
+    return(NULL)
+  }
+
+  officer <- asNamespace("officer")
+  out <- file.path(output_dir, "EMBRACE_Bladder_Briefing.docx")
+  tmp_out <- file.path(output_dir, "EMBRACE_Bladder_Briefing.tmp.docx")
+
+  doc <- officer$read_docx()
+  doc <- officer$body_add_par(doc, "EMBRACE Bladder 科室汇报摘要", style = "heading 1")
+  doc <- officer$body_add_par(doc, paste("生成时间：", Sys.time()), style = "Normal")
+  doc <- officer$body_add_par(doc, "一、核心结论", style = "heading 2")
+  for (line in c(
+    "1. Bladder D2cm3 可先以 75 Gy 作为参考起点，不建议直接写成绝对硬阈值。",
+    "2. 当 Bladder D2cm3 升至 80 Gy 或以上时，建议单独审查 cystitis、bleeding 与 PRO 风险变化。",
+    "3. Fistula 在该文中仅报告 grouped crude incidence，未提供 KM；不宜与 4 年 actuarial 风险混写。"
+  )) {
+    doc <- officer$body_add_par(doc, line, style = "Normal")
+  }
+  doc <- officer$body_add_par(doc, "二、建议在汇报中直接展示的数字", style = "heading 2")
+  for (line in c(
+    "Cystitis G>=2：4y actuarial estimate = 8% at 75 Gy；13% at 80 Gy",
+    "Bleeding G>=2：4y actuarial estimate = 1.5% at 75 Gy；7.5% at 90 Gy",
+    "Fistula G>=2：grouped crude incidence = 0.3% (<80 Gy), 2.0% (80-85 Gy), 1.4% (>85 Gy)",
+    "PRO：very much pain = 5% at 75 Gy, 15% at >85 Gy；very much difficulty voiding = 3% at 75 Gy, 11% at >85 Gy"
+  )) {
+    doc <- officer$body_add_par(doc, line, style = "Normal")
+  }
+  doc <- officer$body_add_par(doc, "三、建议科室确认的点", style = "heading 2")
+  for (line in c(
+    "1. 是否接受将 75 Gy 写为参考起点，而不是硬约束。",
+    "2. 是否将 80 Gy 作为膀胱单独审查的触发线。",
+    "3. 是否同意将 fistula 保留为 grouped crude incidence 描述，不与 cystitis/bleeding 的 4 年 actuarial 风险并列解释。"
+  )) {
+    doc <- officer$body_add_par(doc, line, style = "Normal")
+  }
+
+  if (file.exists(tmp_out)) unlink(tmp_out)
+  print(doc, target = tmp_out)
+  if (file.exists(out)) unlink(out)
+  file.rename(tmp_out, out)
+  out
+}
+
+create_bladder_meeting_outline_word <- function(output_dir = here::here("output", "tables")) {
+  if (!has_officer) {
+    return(NULL)
+  }
+
+  officer <- asNamespace("officer")
+  out <- file.path(output_dir, "EMBRACE_Bladder_Meeting_Outline.docx")
+  tmp_out <- file.path(output_dir, "EMBRACE_Bladder_Meeting_Outline.tmp.docx")
+
+  doc <- officer$read_docx()
+  doc <- officer$body_add_par(doc, "EMBRACE Bladder 会议提纲（一页版）", style = "heading 1")
+  doc <- officer$body_add_par(doc, paste("生成时间：", Sys.time()), style = "Normal")
+  doc <- officer$body_add_par(doc, "1. 会议结论建议", style = "heading 2")
+  for (line in c(
+    "Bladder D2cm3 可先以 75 Gy 作为参考起点，不写成绝对硬阈值。",
+    "当 D2cm3 达 80 Gy 或以上时，建议单独审查膀胱相关毒性与 PRO。"
+  )) {
+    doc <- officer$body_add_par(doc, line, style = "Normal")
+  }
+  doc <- officer$body_add_par(doc, "2. 建议直接展示的数字", style = "heading 2")
+  for (line in c(
+    "Cystitis G>=2：4y = 8% at 75 Gy；13% at 80 Gy",
+    "Bleeding G>=2：4y = 1.5% at 75 Gy；7.5% at 90 Gy",
+    "Fistula G>=2：0.3% (<80 Gy), 2.0% (80-85 Gy), 1.4% (>85 Gy)，仅为 grouped crude incidence"
+  )) {
+    doc <- officer$body_add_par(doc, line, style = "Normal")
+  }
+  doc <- officer$body_add_par(doc, "3. 风险边界提醒", style = "heading 2")
+  for (line in c(
+    "本文对 cystitis 和 bleeding 给的是 4 年 actuarial estimate。",
+    "Fistula 因事件稀少未报告 KM，不应与 actuarial 风险混写。"
+  )) {
+    doc <- officer$body_add_par(doc, line, style = "Normal")
+  }
+  doc <- officer$body_add_par(doc, "4. 需要科室表决的事项", style = "heading 2")
+  for (line in c(
+    "是否接受将 75 Gy 作为参考起点。",
+    "是否接受将 80 Gy 作为单独审查触发线。"
+  )) {
+    doc <- officer$body_add_par(doc, line, style = "Normal")
+  }
+
+  if (file.exists(tmp_out)) unlink(tmp_out)
+  print(doc, target = tmp_out)
+  if (file.exists(out)) unlink(out)
+  file.rename(tmp_out, out)
+  out
+}
+
 main_generate_clinical_tables <- function() {
   excel_file <- create_clinical_standard_excel()
   word_file <- create_clinical_standard_word()
@@ -1347,6 +1507,10 @@ main_generate_clinical_tables <- function() {
   rectum_briefing_markdown_file <- create_rectum_briefing_markdown()
   rectum_meeting_outline_word_file <- create_rectum_meeting_outline_word()
   rectum_meeting_outline_markdown_file <- create_rectum_meeting_outline_markdown()
+  bladder_briefing_word_file <- create_bladder_briefing_word()
+  bladder_briefing_markdown_file <- create_bladder_briefing_markdown()
+  bladder_meeting_outline_word_file <- create_bladder_meeting_outline_word()
+  bladder_meeting_outline_markdown_file <- create_bladder_meeting_outline_markdown()
   list(
     excel_file = excel_file,
     word_file = word_file,
@@ -1366,7 +1530,11 @@ main_generate_clinical_tables <- function() {
     rectum_briefing_word_file = rectum_briefing_word_file,
     rectum_briefing_markdown_file = rectum_briefing_markdown_file,
     rectum_meeting_outline_word_file = rectum_meeting_outline_word_file,
-    rectum_meeting_outline_markdown_file = rectum_meeting_outline_markdown_file
+    rectum_meeting_outline_markdown_file = rectum_meeting_outline_markdown_file,
+    bladder_briefing_word_file = bladder_briefing_word_file,
+    bladder_briefing_markdown_file = bladder_briefing_markdown_file,
+    bladder_meeting_outline_word_file = bladder_meeting_outline_word_file,
+    bladder_meeting_outline_markdown_file = bladder_meeting_outline_markdown_file
   )
 }
 
