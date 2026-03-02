@@ -1,6 +1,6 @@
 # EMBRACE 宫颈放疗 OAR 晚期毒性科室规范草案（简化版）
 
-生成时间: 2026-03-02 22:01:07.732678
+生成时间: 2026-03-02 22:05:28.953994
 
 ## 一、使用说明
 本简化版用于病例讨论、计划审核和快速沟通，仅保留当前 SOP 草案中的主锚点和记录要点。
@@ -24,4 +24,9 @@
 1. 审核时至少记录病例编号、关键剂量指标、未满足项、取舍依据和审核结论。
 2. 如存在例外情形，应写明医学原因和替代控制措施。
 3. 数字化或二次提取结果不得直接替代作者原始证据。
+
+## 五、GI specific vs pooled 附注
+1. Specific toxicity risk 指作者针对单一终点分别报告的风险，如 diarrhea、proctitis、bleeding、flatulence。
+2. Pooled toxicity risk 指作者定义的 pooled/composite 终点风险，如 pooled G>=2、pooled G>=3。
+3. pooled 不等于单项终点风险的算术和。
 

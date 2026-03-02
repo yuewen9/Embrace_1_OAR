@@ -817,6 +817,11 @@ create_sop_simplified_markdown <- function(output_dir = here::here("output", "ta
     "1. 审核时至少记录病例编号、关键剂量指标、未满足项、取舍依据和审核结论。",
     "2. 如存在例外情形，应写明医学原因和替代控制措施。",
     "3. 数字化或二次提取结果不得直接替代作者原始证据。",
+    "",
+    "## 五、GI specific vs pooled 附注",
+    "1. Specific toxicity risk 指作者针对单一终点分别报告的风险，如 diarrhea、proctitis、bleeding、flatulence。",
+    "2. Pooled toxicity risk 指作者定义的 pooled/composite 终点风险，如 pooled G>=2、pooled G>=3。",
+    "3. pooled 不等于单项终点风险的算术和。",
     ""
   )
 
@@ -1134,7 +1139,15 @@ create_clinical_standard_word_simplified <- function(output_dir = here::here("ou
   )) {
     doc <- officer$body_add_par(doc, line, style = "Normal")
   }
-  doc <- officer$body_add_par(doc, "四、计划审核记录模板", style = "heading 2")
+  doc <- officer$body_add_par(doc, "四、GI specific vs pooled 附注", style = "heading 2")
+  for (line in c(
+    "1. Specific toxicity risk 指作者针对单一终点分别报告的风险，如 diarrhea、proctitis、bleeding、flatulence。",
+    "2. Pooled toxicity risk 指作者定义的 pooled/composite 终点风险，如 pooled G>=2、pooled G>=3。",
+    "3. pooled 不等于单项终点风险的算术和。"
+  )) {
+    doc <- officer$body_add_par(doc, line, style = "Normal")
+  }
+  doc <- officer$body_add_par(doc, "五、计划审核记录模板", style = "heading 2")
   doc <- officer$body_add_table(doc, value = make_review_template_sheet())
 
   if (file.exists(tmp_out)) {

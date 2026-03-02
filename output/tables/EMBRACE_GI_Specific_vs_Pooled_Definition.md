@@ -1,6 +1,6 @@
 # EMBRACE GI Specific vs Pooled Toxicity Risk 定义
 
-生成时间: 2026-03-02 22:01:11.536169
+生成时间: 2026-03-02 22:05:31.318486
 
 ## 一、审核结论
 1. 现有项目已明确 pooled G>=2 / pooled G>=3 不是单项终点算术相加，这一点在 SOP 正文和 GI briefing 中已成立。
