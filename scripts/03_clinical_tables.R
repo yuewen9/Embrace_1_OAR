@@ -532,6 +532,41 @@ create_vagina_meeting_outline_markdown <- function(output_dir = here::here("outp
   out
 }
 
+create_department_meeting_outline_markdown <- function(output_dir = here::here("output", "tables")) {
+  fs::dir_create(output_dir, recurse = TRUE)
+
+  lines <- c(
+    "# EMBRACE 科室讨论总提纲",
+    "",
+    paste0("生成时间: ", Sys.time()),
+    "",
+    "## 1. Rectum",
+    "- 结论建议：D2cm3 >=75 Gy 原则上不建议作为常规计划目标；<65 Gy 可作为优选方向。",
+    "- 核心数字：3y fistula G>=2 在 >=75 Gy 组为 12.5%；3y overall rectal morbidity 模型点 60/65/70/75 Gy -> 6.0/7.9/10.2/13.1%。",
+    "- 待确认：是否接受将 >=75 Gy 写成科内常规讨论触发线。",
+    "",
+    "## 2. GI",
+    "- 结论建议：GI 按作者情景预测保留，不写成单一 hard constraint。",
+    "- 核心数字：Low intensity = EBRT 45 Gy + Rectum D2cm3 60 Gy + Bowel D2cm3 50 Gy，对应 5y pooled G>=3 1.6%、pooled G>=2 17.3%；High intensity = EBRT 50 Gy + Rectum D2cm3 70 Gy + Bowel D2cm3 70 Gy，对应 10.1% 和 28.0%。",
+    "- 待确认：是否要求所有 low/high intensity 表述必须带条件说明。",
+    "",
+    "## 3. Vagina",
+    "- 结论建议：RV-RP <=65 Gy 作为 planning aim 保留，不写成绝对禁止线。",
+    "- 核心数字：Whole cohort 2y stenosis G>=2 = 21%；RV-RP 55/65/75/85/95 Gy -> 16/20/27/34/43%。",
+    "- 待确认：是否在正式 SOP 中固定加入 RV-RP 术语解释。",
+    "",
+    "## 4. 建议会议结论",
+    "- 主表继续仅使用作者明示值。",
+    "- 数字化结果保留在附录，不进入主约束数字。",
+    "- 先形成科室内部讨论版，再决定是否进入正式 SOP 签发流程。",
+    ""
+  )
+
+  out <- file.path(output_dir, "EMBRACE_Department_Meeting_Outline.md")
+  writeLines(lines, out, useBytes = TRUE)
+  out
+}
+
 create_sop_simplified_markdown <- function(output_dir = here::here("output", "tables")) {
   fs::dir_create(output_dir, recurse = TRUE)
   summary_df <- make_sop_summary_sheet()
@@ -1088,6 +1123,54 @@ create_vagina_meeting_outline_word <- function(output_dir = here::here("output",
   out
 }
 
+create_department_meeting_outline_word <- function(output_dir = here::here("output", "tables")) {
+  if (!has_officer) {
+    return(NULL)
+  }
+
+  officer <- asNamespace("officer")
+  out <- file.path(output_dir, "EMBRACE_Department_Meeting_Outline.docx")
+  tmp_out <- file.path(output_dir, "EMBRACE_Department_Meeting_Outline.tmp.docx")
+
+  doc <- officer$read_docx()
+  doc <- officer$body_add_par(doc, "EMBRACE 科室讨论总提纲", style = "heading 1")
+  doc <- officer$body_add_par(doc, paste("生成时间：", Sys.time()), style = "Normal")
+
+  add_block <- function(title, lines) {
+    doc <<- officer$body_add_par(doc, title, style = "heading 2")
+    for (line in lines) {
+      doc <<- officer$body_add_par(doc, line, style = "Normal")
+    }
+  }
+
+  add_block("1. Rectum", c(
+    "结论建议：D2cm3 >=75 Gy 原则上不建议作为常规计划目标；<65 Gy 可作为优选方向。",
+    "核心数字：3y fistula G>=2 在 >=75 Gy 组为 12.5%；3y overall rectal morbidity 模型点 60/65/70/75 Gy -> 6.0/7.9/10.2/13.1%。",
+    "待确认：是否接受将 >=75 Gy 写成科内常规讨论触发线。"
+  ))
+  add_block("2. GI", c(
+    "结论建议：GI 按作者情景预测保留，不写成单一 hard constraint。",
+    "核心数字：Low intensity = EBRT 45 Gy + Rectum D2cm3 60 Gy + Bowel D2cm3 50 Gy，对应 5y pooled G>=3 1.6%、pooled G>=2 17.3%；High intensity = EBRT 50 Gy + Rectum D2cm3 70 Gy + Bowel D2cm3 70 Gy，对应 10.1% 和 28.0%。",
+    "待确认：是否要求所有 low/high intensity 表述必须带条件说明。"
+  ))
+  add_block("3. Vagina", c(
+    "结论建议：RV-RP <=65 Gy 作为 planning aim 保留，不写成绝对禁止线。",
+    "核心数字：Whole cohort 2y stenosis G>=2 = 21%；RV-RP 55/65/75/85/95 Gy -> 16/20/27/34/43%。",
+    "待确认：是否在正式 SOP 中固定加入 RV-RP 术语解释。"
+  ))
+  add_block("4. 建议会议结论", c(
+    "主表继续仅使用作者明示值。",
+    "数字化结果保留在附录，不进入主约束数字。",
+    "先形成科室内部讨论版，再决定是否进入正式 SOP 签发流程。"
+  ))
+
+  if (file.exists(tmp_out)) unlink(tmp_out)
+  print(doc, target = tmp_out)
+  if (file.exists(out)) unlink(out)
+  file.rename(tmp_out, out)
+  out
+}
+
 main_generate_clinical_tables <- function() {
   excel_file <- create_clinical_standard_excel()
   word_file <- create_clinical_standard_word()
@@ -1102,6 +1185,8 @@ main_generate_clinical_tables <- function() {
   vagina_briefing_markdown_file <- create_vagina_briefing_markdown()
   vagina_meeting_outline_word_file <- create_vagina_meeting_outline_word()
   vagina_meeting_outline_markdown_file <- create_vagina_meeting_outline_markdown()
+  department_meeting_outline_word_file <- create_department_meeting_outline_word()
+  department_meeting_outline_markdown_file <- create_department_meeting_outline_markdown()
   list(
     excel_file = excel_file,
     word_file = word_file,
@@ -1115,7 +1200,9 @@ main_generate_clinical_tables <- function() {
     vagina_briefing_word_file = vagina_briefing_word_file,
     vagina_briefing_markdown_file = vagina_briefing_markdown_file,
     vagina_meeting_outline_word_file = vagina_meeting_outline_word_file,
-    vagina_meeting_outline_markdown_file = vagina_meeting_outline_markdown_file
+    vagina_meeting_outline_markdown_file = vagina_meeting_outline_markdown_file,
+    department_meeting_outline_word_file = department_meeting_outline_word_file,
+    department_meeting_outline_markdown_file = department_meeting_outline_markdown_file
   )
 }
 
