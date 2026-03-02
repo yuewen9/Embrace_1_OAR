@@ -462,6 +462,7 @@ create_gi_meeting_outline_markdown <- function(output_dir = here::here("output",
     "",
     "## 3. 风险边界提醒",
     "- 这是作者情景预测，不是单一剂量阈值。",
+    "- pooled G>=2 / pooled G>=3 为作者 pooled/composite 终点，表示总体 GI 风险，不按单项终点求和解释。",
     "- LN positive 的更高强度情景按原表标签保留，不自行二次细分。",
     "",
     "## 4. 需要科室表决的事项",
@@ -563,7 +564,7 @@ create_department_meeting_outline_markdown <- function(output_dir = here::here("
     "## 3. GI",
     "- 结论建议：GI 按作者情景预测保留，不写成单一 hard constraint。",
     "- 核心数字：Low intensity = EBRT 45 Gy + Rectum D2cm3 60 Gy + Bowel D2cm3 50 Gy，对应 5y pooled G>=3 1.6%、pooled G>=2 17.3%；High intensity = EBRT 50 Gy + Rectum D2cm3 70 Gy + Bowel D2cm3 70 Gy，对应 10.1% 和 28.0%。",
-    "- 待确认：是否要求所有 low/high intensity 表述必须带条件说明。",
+    "- 待确认：是否要求所有 low/high intensity 表述必须带条件说明，并接受 pooled 仅作为总体风险终点解释。",
     "",
     "## 4. Vagina",
     "- 结论建议：RV-RP <=65 Gy 作为 planning aim 保留，不写成绝对禁止线。",
@@ -611,7 +612,7 @@ create_department_briefing_markdown <- function(output_dir = here::here("output"
     "## 五、GI",
     "1. 结论建议：GI 按作者情景预测保留，不写成单一 hard constraint。",
     "2. 核心数字：Low intensity = EBRT 45 Gy + Rectum D2cm3 60 Gy + Bowel D2cm3 50 Gy，对应 5y pooled G>=3 1.6%、pooled G>=2 17.3%；High intensity = EBRT 50 Gy + Rectum D2cm3 70 Gy + Bowel D2cm3 70 Gy，对应 10.1% 和 28.0%。",
-    "3. 使用边界：所有 low/high intensity 表述均应同时带出 EBRT 与 OAR 组合条件。",
+    "3. 使用边界：所有 low/high intensity 表述均应同时带出 EBRT 与 OAR 组合条件；pooled G>=2 / pooled G>=3 按作者 pooled/composite 终点理解，不按单项终点求和解释。",
     "",
     "## 六、Vagina",
     "1. 结论建议：RV-RP <=65 Gy 可作为 planning aim，不写成绝对禁止线。",
@@ -1209,6 +1210,7 @@ create_gi_meeting_outline_word <- function(output_dir = here::here("output", "ta
   doc <- officer$body_add_par(doc, "3. 风险边界提醒", style = "heading 2")
   for (line in c(
     "这是作者情景预测，不是单一剂量阈值。",
+    "pooled G>=2 / pooled G>=3 为作者 pooled/composite 终点，表示总体 GI 风险，不按单项终点求和解释。",
     "LN positive 的更高强度情景按原表标签保留，不自行二次细分。"
   )) {
     doc <- officer$body_add_par(doc, line, style = "Normal")
@@ -1421,7 +1423,7 @@ create_department_briefing_word <- function(output_dir = here::here("output", "t
   add_block("五、GI", c(
     "1. 结论建议：GI 按作者情景预测保留，不写成单一 hard constraint。",
     "2. 核心数字：Low intensity = EBRT 45 Gy + Rectum D2cm3 60 Gy + Bowel D2cm3 50 Gy，对应 5y pooled G>=3 1.6%、pooled G>=2 17.3%；High intensity = EBRT 50 Gy + Rectum D2cm3 70 Gy + Bowel D2cm3 70 Gy，对应 10.1% 和 28.0%。",
-    "3. 使用边界：所有 low/high intensity 表述均应同时带出 EBRT 与 OAR 组合条件。"
+    "3. 使用边界：所有 low/high intensity 表述均应同时带出 EBRT 与 OAR 组合条件；pooled G>=2 / pooled G>=3 按作者 pooled/composite 终点理解，不按单项终点求和解释。"
   ))
   add_block("六、Vagina", c(
     "1. 结论建议：RV-RP <=65 Gy 可作为 planning aim，不写成绝对禁止线。",

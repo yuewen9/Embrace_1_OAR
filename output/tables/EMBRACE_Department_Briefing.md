@@ -1,6 +1,6 @@
 # EMBRACE 四器官科室总汇报版
 
-生成时间: 2026-03-02 21:37:45.310853
+生成时间: 2026-03-02 21:44:21.41327
 
 ## 一、汇报目的
 本汇报版用于科室集中讨论 EMBRACE 直肠、膀胱、阴道及胃肠道四个器官毒性证据在本中心 SOP 中的写法、适用边界与记录方式。
@@ -23,7 +23,7 @@
 ## 五、GI
 1. 结论建议：GI 按作者情景预测保留，不写成单一 hard constraint。
 2. 核心数字：Low intensity = EBRT 45 Gy + Rectum D2cm3 60 Gy + Bowel D2cm3 50 Gy，对应 5y pooled G>=3 1.6%、pooled G>=2 17.3%；High intensity = EBRT 50 Gy + Rectum D2cm3 70 Gy + Bowel D2cm3 70 Gy，对应 10.1% 和 28.0%。
-3. 使用边界：所有 low/high intensity 表述均应同时带出 EBRT 与 OAR 组合条件。
+3. 使用边界：所有 low/high intensity 表述均应同时带出 EBRT 与 OAR 组合条件；pooled G>=2 / pooled G>=3 按作者 pooled/composite 终点理解，不按单项终点求和解释。
 
 ## 六、Vagina
 1. 结论建议：RV-RP <=65 Gy 可作为 planning aim，不写成绝对禁止线。

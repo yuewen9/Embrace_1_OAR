@@ -1,6 +1,6 @@
 # EMBRACE 科室讨论总提纲
 
-生成时间: 2026-03-02 21:37:44.936946
+生成时间: 2026-03-02 21:44:20.82987
 
 ## 1. Rectum
 - 结论建议：D2cm3 >=75 Gy 原则上不建议作为常规计划目标；<65 Gy 可作为优选方向。
@@ -15,7 +15,7 @@
 ## 3. GI
 - 结论建议：GI 按作者情景预测保留，不写成单一 hard constraint。
 - 核心数字：Low intensity = EBRT 45 Gy + Rectum D2cm3 60 Gy + Bowel D2cm3 50 Gy，对应 5y pooled G>=3 1.6%、pooled G>=2 17.3%；High intensity = EBRT 50 Gy + Rectum D2cm3 70 Gy + Bowel D2cm3 70 Gy，对应 10.1% 和 28.0%。
-- 待确认：是否要求所有 low/high intensity 表述必须带条件说明。
+- 待确认：是否要求所有 low/high intensity 表述必须带条件说明，并接受 pooled 仅作为总体风险终点解释。
 
 ## 4. Vagina
 - 结论建议：RV-RP <=65 Gy 作为 planning aim 保留，不写成绝对禁止线。
